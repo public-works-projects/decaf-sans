@@ -8,13 +8,13 @@ Segoe UI is licensed with Windows and can't be bundled with other software. [Sel
 
 - **Same advance widths as Selawik**, for every character. Selawik's match Segoe UI's (except `ľ`), so text takes up the same horizontal space wherever the renderer uses them as they are. See [Widths in practice](#widths-in-practice).
 - **Full-height lowercase.** Selawik's is about 5% shorter than it declares.
-- **Unhinted outlines**, so renderers that force hinting have nothing to distort.
+- **Hinted for height only.** At small sizes letters fill the same pixel rows as Segoe UI. Widths and vertical strokes are never adjusted.
 - **348 characters**, covering Western and Central European languages and Turkish.
 - **Open.** SIL Open Font License 1.1.
 
 ## Status
 
-Version 0.15, regular weight only. Known gaps:
+Version 0.16, regular weight only. Known gaps:
 
 - No bold, italic or other weights
 - No kerning work yet
@@ -50,7 +50,7 @@ body { font-family: "Segoe UI", "Decaf Sans", sans-serif; }
 
 ## Widths in practice
 
-The advance widths stored in the font are exact, but a renderer can round them. With FreeType's full hinting, versions before 0.15 could run more than 10px wide on a 12px menu item. Since 0.15, eleven test phrases come out the same width as Segoe UI, without kerning, at every size from 10 to 16px. This was tested with FreeType 2.13.2 and 2.14.3. DirectWrite and Core Text have not been tested.
+The advance widths stored in the font are exact, but a renderer can round them. With FreeType's full hinting, versions before 0.15 could run more than 10px wide on a 12px menu item. Since 0.15, eleven test phrases come out the same width as Segoe UI, without kerning, at every size from 10 to 16px. This was tested with FreeType 2.13.2 and 2.14.3.
 
 Two differences remain:
 
@@ -58,6 +58,10 @@ Two differences remain:
 - **Line height.** It follows Segoe UI's metrics, so it is taller than Selawik's.
 
 If a layout depends on exact widths, test it with the renderer you ship.
+
+## Small sizes
+
+[tools/hinting.py](tools/hinting.py) generates the hinting. It rounds letter heights to whole pixels and keeps horizontal strokes at least one pixel thick. The row counts for 9 to 32px are in the recipe and were measured from Segoe UI. It was tested at 10 to 16px in FreeType 2.13.2 and 2.14.3 and in swash 0.2.10, which GPUI uses on Linux. DirectWrite and Core Text have not been tested.
 
 ## Build
 

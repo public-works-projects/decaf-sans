@@ -28,10 +28,10 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.removeOverlaps import removeOverlaps
-from fontTools.ttLib import newTable
 from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
-from fontTools.ttLib.tables.ttProgram import Program
 from fontTools.varLib import instancer
+
+from hinting import hint
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CACHE = ROOT / "sources" / "cache"
@@ -143,23 +143,6 @@ def accented(font):
             if all(c in whole for c in base):
                 out[name] = cmap[ord(parts[0])], [c for c in whole if c not in base]
     return out
-
-
-def add_empty_hinting(font):
-    """Declare the font hinted, with nothing to do.
-
-    Without this, FreeType's full hinting falls back to its autohinter, which
-    widens text by up to a pixel every few letters. FreeType 2.14 also ignores a
-    control program of 7 bytes or less, so there is an unused function as well."""
-    for tag, code in (("fpgm", ["PUSHB[ ]", "0", "FDEF[ ]", "ENDF[ ]"]),
-                      ("prep", ["PUSHW[ ]", "511", "SCANCTRL[ ]", "PUSHB[ ]", "4", "SCANTYPE[ ]"])):
-        table = font[tag] = newTable(tag)
-        table.program = Program()
-        table.program.fromAssembly(code)
-    maxp = font["maxp"]
-    maxp.maxStackElements = max(maxp.maxStackElements, 1)
-    maxp.maxFunctionDefs = max(maxp.maxFunctionDefs, 1)
-    maxp.maxZones = max(maxp.maxZones, 1)
 
 
 def check_capitals(font):
@@ -280,7 +263,7 @@ def build(recipe):
             font["hmtx"][name] = (font["hmtx"][name][0], g.xMin)
 
     check_capitals(font)
-    add_empty_hinting(font)
+    hint(font, recipe["hinting"])
 
     meta = recipe["font"]
     os2, hhea = font["OS/2"], font["hhea"]

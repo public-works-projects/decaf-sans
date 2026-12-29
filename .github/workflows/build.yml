@@ -13,5 +13,5 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python tools/fetch.py
       - run: python tools/build.py --check
-      - run: python tools/test_widths.py
+      - run: python tools/test_rendering.py
       - run: python tools/compare.py fonts/DecafSans-Regular.ttf --chars "A B"

@@ -2,6 +2,10 @@
 
 Versions before 0.12 were not published.
 
+## 0.16
+- Added hinting for height only. Before this, capitals looked shorter than Segoe UI's at 11 to 12px, and horizontal strokes were blurry.
+- The automatic test now checks heights as well as widths.
+
 ## 0.15
 - Fixed text width under full hinting with FreeType 2.14. The fix in 0.13 only worked with older versions.
 - Added an automatic test for it.
