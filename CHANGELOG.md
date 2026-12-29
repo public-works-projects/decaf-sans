@@ -2,6 +2,9 @@
 
 Versions before 0.12 were not published.
 
+## 0.22
+- Kerning: `Ta`, `Tf`, `Tx`, `Ty`, `St`, `AW` and `V` and `W` before round letters are tighter. `Tu` and `Yu` are looser, and `Co` is no longer kerned.
+
 ## 0.21
 - `3`: restored a pixel row at its lower end at 12px.
 - The backtick is now hinted.

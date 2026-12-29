@@ -14,13 +14,12 @@ Segoe UI is licensed with Windows and can't be bundled with other software. [Sel
 
 ## Status
 
-Version 0.21, regular weight only. Known gaps:
+Version 0.22, regular weight only. Known gaps:
 
 - No bold, italic or other weights
 - Kerning covers only pairs that start with a capital
 - Many symbols outside ASCII, such as `©`, `®`, `«` and the fractions, are still Selawik's and look heavy
 - No arrows, check mark, minus sign, `π`, `₹` or `₽`
-- Not yet reviewed at 12px in a real application
 
 ## Use
 
@@ -61,7 +60,7 @@ If a layout depends on exact widths, test it with the renderer you ship.
 
 ## Kerning
 
-[tools/kerning.py](tools/kerning.py) works out the kerning from the gaps between Decaf Sans's own letters, so `To`, `Yo` and `AV` sit closer together. The settings and a few adjustments made by eye are in the recipe. Values were compared with Segoe UI's, but its kerning table is not used. Lowercase, digits and punctuation are not kerned.
+[tools/kerning.py](tools/kerning.py) works out the kerning from the gaps between Decaf Sans's own letters, so `To`, `Yo` and `AV` sit closer together. The settings are in the recipe, along with adjustments made by eye to pairs that looked different from Segoe UI. No values are copied from its kerning table. Lowercase, digits and punctuation are not kerned.
 
 ## Small sizes
 
