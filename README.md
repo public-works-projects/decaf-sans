@@ -14,7 +14,7 @@ Segoe UI is licensed with Windows and can't be bundled with other software. [Sel
 
 ## Status
 
-Version 0.24, regular and bold. Known gaps:
+Version 0.25, regular and bold. Known gaps:
 
 - No italic, semibold or light
 - Segoe UI Bold also kerns some lowercase pairs and punctuation, such as `y.`. Decaf Sans Bold does not

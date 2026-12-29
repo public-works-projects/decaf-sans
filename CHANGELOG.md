@@ -2,6 +2,10 @@
 
 Versions before 0.12 were not published.
 
+## 0.25
+- Regular: `V` and `Y` before lowercase letters are back to their 0.22 kerning. The new `p` and `q` had loosened them.
+- Bold: round letters are sharper at 21px, and `g` and `@` at 12px.
+
 ## 0.24
 - Bold: sharper at 9 to 29px. Horizontal strokes are now a whole number of pixels thick, as in Segoe UI Bold: one row up to 12px, two from 13px.
 - New automatic test for faint rows next to those strokes.
