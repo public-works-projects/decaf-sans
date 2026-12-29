@@ -14,7 +14,7 @@ Segoe UI is licensed with Windows and can't be bundled with other software. [Sel
 
 ## Status
 
-Version 0.14, regular weight only. Known gaps:
+Version 0.15, regular weight only. Known gaps:
 
 - No bold, italic or other weights
 - No kerning work yet
@@ -50,7 +50,7 @@ body { font-family: "Segoe UI", "Decaf Sans", sans-serif; }
 
 ## Widths in practice
 
-The advance widths stored in the font are exact, but a renderer can round them. With FreeType's full hinting, 0.12 ran up to 10px wide on a 12px menu item. Since 0.13 the test phrases come out the same width as Segoe UI with full hinting at 12, 14 and 16px.
+The advance widths stored in the font are exact, but a renderer can round them. With FreeType's full hinting, versions before 0.15 could run more than 10px wide on a 12px menu item. Since 0.15, eleven test phrases come out the same width as Segoe UI, without kerning, at every size from 10 to 16px. This was tested with FreeType 2.13.2 and 2.14.3. DirectWrite and Core Text have not been tested.
 
 Two differences remain:
 

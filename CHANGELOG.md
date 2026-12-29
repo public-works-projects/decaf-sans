@@ -2,13 +2,17 @@
 
 Versions before 0.12 were not published.
 
+## 0.15
+- Fixed text width under full hinting with FreeType 2.14. The fix in 0.13 only worked with older versions.
+- Added an automatic test for it.
+
 ## 0.14
 - New `K`, from Mooli. The old one was taller than the other capitals.
 - `Ķ` and `Ŗ` now use the finished `K` and `R`.
 - The build stops if a flat-topped capital is the wrong height.
 
 ## 0.13
-- Text is no longer too wide under FreeType's full hinting.
+- Text is no longer too wide under FreeType's full hinting (FreeType 2.13 only, see 0.15).
 - 134 more characters: Selawik's Central European, Baltic and Turkish letters and a few symbols. The base is now Microsoft's complete release instead of a Latin subset.
 - Accented letters now use the same base letters as unaccented ones.
 - Lighter `æ œ ß þ`. Fixed the mark on `Ľ`, and the overlap in `fì`.

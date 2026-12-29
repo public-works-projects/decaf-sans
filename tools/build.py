@@ -149,12 +149,16 @@ def add_empty_hinting(font):
     """Declare the font hinted, with nothing to do.
 
     Without this, FreeType's full hinting falls back to its autohinter, which
-    widens text by up to a pixel every few letters."""
-    prep = font["prep"] = newTable("prep")
-    prep.program = Program()
-    prep.program.fromAssembly(["PUSHW[ ]", "511", "SCANCTRL[ ]", "PUSHB[ ]", "4", "SCANTYPE[ ]"])
+    widens text by up to a pixel every few letters. FreeType 2.14 also ignores a
+    control program of 7 bytes or less, so there is an unused function as well."""
+    for tag, code in (("fpgm", ["PUSHB[ ]", "0", "FDEF[ ]", "ENDF[ ]"]),
+                      ("prep", ["PUSHW[ ]", "511", "SCANCTRL[ ]", "PUSHB[ ]", "4", "SCANTYPE[ ]"])):
+        table = font[tag] = newTable(tag)
+        table.program = Program()
+        table.program.fromAssembly(code)
     maxp = font["maxp"]
     maxp.maxStackElements = max(maxp.maxStackElements, 1)
+    maxp.maxFunctionDefs = max(maxp.maxFunctionDefs, 1)
     maxp.maxZones = max(maxp.maxZones, 1)
 
 
