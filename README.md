@@ -14,7 +14,7 @@ Segoe UI is licensed with Windows and can't be bundled with other software. [Sel
 
 ## Status
 
-Version 0.18, regular weight only. Known gaps:
+Version 0.19, regular weight only. Known gaps:
 
 - No bold, italic or other weights
 - No kerning work yet

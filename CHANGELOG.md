@@ -2,6 +2,11 @@
 
 Versions before 0.12 were not published.
 
+## 0.19
+- The ends of strokes, as in `a` `s` `C`, no longer spill into the next pixel row at small sizes.
+- `S`: middle stroke lowered. `&`: diagonal bent and raised.
+- Fixed the crossbar of `4`, which 0.18 made fainter at small sizes. The automatic test now covers crossbars.
+
 ## 0.18
 - Sharper text at 9 to 24px. Inner strokes now sit on the same pixel rows as in Segoe UI: the bar of `a` no longer disappears at 12px, and the bars of `=` and `#` are no longer too close together.
 - Periods, colons and commas are full size at 11 to 15px.

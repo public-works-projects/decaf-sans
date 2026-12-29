@@ -6,9 +6,12 @@ curved edges at the top and bottom of its strokes, then:
       descender on the pixel row given by [hinting] in recipe.toml
     - keeps every horizontal stroke at least one pixel thick
     - gives dots a whole number of rows
-    - rounds the remaining strokes, such as the bar of "e", to whole pixels.
+    - rounds the remaining strokes, such as the bar of "e", to whole pixels
+    - rounds the inner corner where a stroke ends in a vertical cut, so that the
+      end doesn't spill into the next row.
       [hinting.nudge] moves a stroke up or down a row at sizes where plain
-      rounding picks the wrong one. Strokes are numbered from the top.
+      rounding picks the wrong one. Strokes are numbered from the top,
+      then stroke ends from the top.
     - moves accents above capitals along with the letter, without reshaping them
 Widths and vertical strokes are left alone.
 """
@@ -44,12 +47,12 @@ def edges(glyph, ignore=()):
         for i in range(0 if contour in ignore else n):
             a, b = start + i, start + (i + 1) % n
             dx, dy = xy[b][0] - xy[a][0], xy[b][1] - xy[a][1]
-            if abs(dx) >= 24 and abs(dy) <= max(4, .06 * abs(dx)):
+            if abs(dx) >= 24 and abs(dy) <= (4 if abs(dx) < 100 else max(4, .06 * abs(dx))):
                 side = TOP if dx > 0 else BOTTOM        # ink is to the right of the path
-                found.setdefault((contour, side), []).append((a, b))
+                found.setdefault(side, []).append((a, b))
         start = end + 1
     out = []
-    for (_, side), pairs in found.items():
+    for side, pairs in found.items():
         groups = []
         for a, b in pairs:
             y = (xy[a][1] + xy[b][1]) / 2
@@ -62,6 +65,27 @@ def edges(glyph, ignore=()):
             xs = [xy[p][0] for p in pts]
             out.append((y, side, min(xs), max(xs), sorted(pts)))
     return sorted(out, key=lambda e: e[0])
+
+
+def stroke_ends(glyph, es, partner, ignore=()):
+    """Inner corners of strokes that end in a vertical cut, such as the top of "s"."""
+    used = {p for e in es for p in e[4]}
+    strokes = [(es[i][0] + es[j][0]) / 2 for i, j in partner.items() if i < j]
+    out, start = [], 0
+    for contour, end in enumerate(glyph.endPtsOfContours):
+        n = end - start + 1
+        for i in range(0 if contour in ignore else n):
+            a, b = start + i, start + (i + 1) % n
+            (xa, ya), (xb, yb) = glyph.coordinates[a], glyph.coordinates[b]
+            if (strokes and glyph.flags[a] & glyph.flags[b] & 1 and abs(xa - xb) <= 6
+                    and 90 <= abs(ya - yb) <= 240 and a not in used and b not in used):
+                middle = (ya + yb) / 2
+                if any(abs(y - e[0]) <= 8 for y in (ya, yb) for e in es):
+                    continue            # the end of a straight bar
+                hangs = middle < min(strokes, key=lambda y: abs(y - middle))
+                out.append(a if (ya < yb) == hangs else b)
+        start = end + 1
+    return sorted(out, key=lambda p: -glyph.coordinates[p][1])
 
 
 def zone_of(y, side, heights, lowercase=True):
@@ -113,6 +137,12 @@ def program(glyph, heights, lowercase=True, nudges=()):
                 code.extend(["PUSH[ ]", str(es[j][4][0]), "MDRP[11000]"])
             align(j)
 
+    def nudge(p, stroke):
+        moves = [(size, rows) for size, which, rows in nudges if which == stroke]
+        if moves:
+            args = " ".join(f"{(size - FIRST_SIZE) * 16 + (8 if rows > 0 else 7)} {p}" for size, rows in moves)
+            code.extend(["PUSH[ ]", f"{args} {len(moves)}", "DELTAP1[ ]"])
+
     fixed = []
     for i, z in enumerate(zones):
         if z and not (partner.get(i) in done):
@@ -131,11 +161,12 @@ def program(glyph, heights, lowercase=True, nudges=()):
             code.extend(["PUSH[ ]", str(es[low[-1]][4][0]), "SRP1[ ]", "PUSH[ ]", str(es[high[0]][4][0]), "SRP2[ ]",
                          "PUSH[ ]", str(p), "IP[ ]"])
         code.extend(["PUSH[ ]", str(p), "MDAP[1]"])
-        moves = [(size, rows) for size, which, rows in nudges if which == stroke]
-        if moves:
-            args = " ".join(f"{(size - FIRST_SIZE) * 16 + (8 if rows > 0 else 7)} {p}" for size, rows in moves)
-            code.extend(["PUSH[ ]", f"{args} {len(moves)}", "DELTAP1[ ]"])
+        nudge(p, stroke)
         align(i); follow(i)
+        stroke += 1
+    for p in stroke_ends(glyph, es, partner, above):
+        code.extend(["PUSH[ ]", str(p), "MDAP[1]"])
+        nudge(p, stroke)
         stroke += 1
     if not done:
         return []
