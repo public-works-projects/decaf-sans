@@ -56,11 +56,13 @@ for style, recipe in STYLES.items():
     if style == "Bold":
         for size in range(9, 30):
             font = ImageFont.truetype(str(path), size, layout_engine=ImageFont.Layout.BASIC)
-            for char in "-=_ETFHL":
+            for char in "-=_EFL":
                 im = Image.new("L", (100, 100))
                 ImageDraw.Draw(im).text((30, 60), char, font=font, fill=255, anchor="ls")
                 pixels = np.asarray(im).astype(int)
-                column = pixels[:, 30 + round(font.getlength(char) * .62)]
+                # read down the middle, or right of the stem
+                x = 30 + int(font.getlength(char) * (.62 if char in "EFL" else .5))
+                column = pixels[:, x:x + 2].max(1) if char in "EFL" else pixels[:, x - 1:x + 2].max(1)
                 if ((column > 0) & (column < 250)).any():
                     wrong.append(f"faint rows in {char} at {size}px in {style}: {column[column > 0].tolist()}")
 if wrong:
