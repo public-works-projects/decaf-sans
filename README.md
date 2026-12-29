@@ -14,7 +14,7 @@ Segoe UI is licensed with Windows and can't be bundled with other software. [Sel
 
 ## Status
 
-Version 0.17, regular weight only. Known gaps:
+Version 0.18, regular weight only. Known gaps:
 
 - No bold, italic or other weights
 - No kerning work yet
@@ -61,7 +61,7 @@ If a layout depends on exact widths, test it with the renderer you ship.
 
 ## Small sizes
 
-[tools/hinting.py](tools/hinting.py) generates the hinting. It rounds letter heights to whole pixels and keeps horizontal strokes at least one pixel thick. The row counts for 9 to 32px are in the recipe and were measured from Segoe UI. It was tested at 10 to 16px in FreeType 2.13.2 and 2.14.3 and in swash 0.2.10, which GPUI uses on Linux. DirectWrite and Core Text have not been tested.
+[tools/hinting.py](tools/hinting.py) generates the hinting. It rounds letter heights to whole pixels, keeps horizontal strokes at least one pixel thick, and puts inner strokes such as the bar of `a` on whole rows. The rows are in the recipe and were chosen to match Segoe UI, up to 32px for heights and 24px for inner strokes. It was tested at 10 to 16px in FreeType 2.13.2 and 2.14.3 and in swash 0.2.10, which GPUI uses on Linux. DirectWrite and Core Text have not been tested.
 
 ## Build
 

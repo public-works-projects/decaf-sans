@@ -28,9 +28,9 @@ for size in range(10, 17):
         exact = tt["hmtx"][tt.getBestCmap()[code]][0] * size / upem
         if abs(font.getlength(chr(code)) - exact) > .51:
             wrong.append(f"width of {chr(code)} at {size}px: {font.getlength(chr(code)):g}, expected about {exact:.1f}")
-    x, cap, asc, desc = rows[str(size)]
+    x, cap, asc, desc, dot, _ = rows[str(size)]
     for chars, expected in (("acemnorsuvwxz", (x, 0)), ("ABCDEFGHIKLMNOPRSTUVWXYZ023456789", (cap, 0)),
-                            ("bdhkl", (asc, 0)), ("pq", (x, desc))):
+                            ("bdhkl", (asc, 0)), ("pq", (x, desc)), (".", (dot, 0))):
         for char in chars:
             got = solid_rows(font, char)
             if got != expected:

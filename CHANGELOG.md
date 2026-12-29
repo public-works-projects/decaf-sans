@@ -2,6 +2,11 @@
 
 Versions before 0.12 were not published.
 
+## 0.18
+- Sharper text at 9 to 24px. Inner strokes now sit on the same pixel rows as in Segoe UI: the bar of `a` no longer disappears at 12px, and the bars of `=` and `#` are no longer too close together.
+- Periods, colons and commas are full size at 11 to 15px.
+- `<` and `>` are hinted.
+
 ## 0.17
 - `S`: straight stroke ends, more room on the left, and the same height as the other round capitals.
 - `R`: lighter where the leg meets the bowl.
