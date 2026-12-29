@@ -14,4 +14,5 @@ jobs:
       - run: python tools/fetch.py
       - run: python tools/build.py --check
       - run: python tools/test_rendering.py
+      - run: python tools/test_kerning.py
       - run: python tools/compare.py fonts/DecafSans-Regular.ttf --chars "A B"

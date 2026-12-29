@@ -32,6 +32,7 @@ from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
 from fontTools.varLib import instancer
 
 from hinting import hint
+from kerning import kern
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CACHE = ROOT / "sources" / "cache"
@@ -264,6 +265,7 @@ def build(recipe):
 
     check_capitals(font)
     hint(font, recipe["hinting"])
+    kern(font, recipe["kerning"])
 
     meta = recipe["font"]
     os2, hhea = font["OS/2"], font["hhea"]

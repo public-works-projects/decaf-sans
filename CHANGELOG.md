@@ -2,6 +2,10 @@
 
 Versions before 0.12 were not published.
 
+## 0.20
+- Added kerning for pairs that start with a capital, such as `To`, `Ty`, `Yo` and `AV`. Accented letters are included.
+- New automatic test: kerned letters never touch, and lowercase, digits and punctuation are not kerned.
+
 ## 0.19
 - The ends of strokes, as in `a` `s` `C`, no longer spill into the next pixel row at small sizes.
 - `S`: middle stroke lowered. `&`: diagonal bent and raised.

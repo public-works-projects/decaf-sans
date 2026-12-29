@@ -3,7 +3,7 @@
 
 [font]
 family = "Decaf Sans"
-version = "0.19"
+version = "0.20"
 copyright = "Copyright 2026 Public Works Projects and contributors"
 description = "A user-interface sans assembled from sixteen open-licensed fonts, with advance widths compatible with Selawik. Not affiliated with or endorsed by the authors of those fonts or by Microsoft."
 url = "https://github.com/public-works-projects/decaf-sans"
@@ -85,6 +85,18 @@ skip = "*`"         # look better without it
 "{" = [[9, 0, 1], [9, 1, 1], [14, 1, 1], [18, 1, 1], [21, 1, 1], [22, 1, 1], [24, 0, -1]]
 "}" = [[9, 0, 1], [9, 1, 1], [14, 1, 1], [18, 1, 1], [21, 1, 1], [22, 0, -1], [22, 1, 1]]
 "~" = [[9, 1, -1], [15, 1, 1], [16, 1, 1], [20, 1, -1]]
+
+# Kerning is worked out from the gaps between the letters. tools/kerning.py explains each setting.
+[kerning]
+slack = 60
+reach = 320
+outside = 0.6
+clearance = 90
+capitals = 0.7
+step = 10
+left = ["DOQ"]
+right = ["CGOQ", "cdegoq", "mnpr"]
+adjust = [["R", "cdegoq", -40], ["P", "acdegoq", -40], ["S", "y", -40], ["C", "vwy", 30]]
 
 [selawik]
 # Selawik declares an x-height of 1024 but draws 974. Stretch it to match.
