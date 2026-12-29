@@ -22,6 +22,10 @@ Anything not listed is from Selawik, with weight adjusted on many letters and th
 | Reddit Mono | `h` `k` | |
 | Strichpunkt Sans | `%` | |
 
+## Accented letters
+
+They use this font's base letters with Selawik's accents. The cedilla and ogonek letters, and `đ` `ħ` `ø` `ŧ`, are put together from this font's letter and a mark or bar.
+
 ## Redrawn or reshaped
 
 Drawn or edited by hand at positions measured from Segoe UI:
@@ -29,4 +33,4 @@ Drawn or edited by hand at positions measured from Segoe UI:
 - **Redrawn:** `1` `2` `j` `?` `(` `)` `/` `\` `_` `` ` ``
 - **Partly redrawn:** `Q` (this font's `O` with a new tail), `R` (leg), `&` (arm and foot)
 - **Reshaped:** `a` `e` `f` `t` `G` `3` `!` `"` `'`
-- **Moved or resized:** `-` `–` `—` `~`, and the dots of `i` `j` `:` `;`
+- **Moved or resized:** `-` `–` `—` `~`, the dots of `i` `j` `:` `;`, and the accents of `ì` `í` `î` `ï` `Ľ`

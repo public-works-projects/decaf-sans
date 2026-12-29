@@ -13,8 +13,11 @@ Steps for each glyph, in this order (all optional):
     move                  [x, y, new x, new y] for single points
     splice                replace a run of points in one contour
     add                   extra contours, merged into the shape
+    merge = true          merge overlapping parts
+    mark = [x, y]         move the accent of an accented letter
     shift = [x, y]        move the whole glyph
 A glyph with no start or donor is Selawik's. Advance widths never change.
+Accented letters pick up the finished base letter automatically.
 Units are 1/2048 em. Points are [x, y] on the curve, [x, y, 0] off it.
 """
 import argparse, io, pathlib, sys, tomllib, unicodedata
@@ -25,7 +28,9 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.removeOverlaps import removeOverlaps
+from fontTools.ttLib import newTable
 from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
+from fontTools.ttLib.tables.ttProgram import Program
 from fontTools.varLib import instancer
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -121,6 +126,31 @@ def tune(glyf, name, wx, wy):
     g.recalcBounds(glyf)
 
 
+def accented(font):
+    """Accented letters drawn as one glyph with a separate base letter inside: {name: (base, marks)}"""
+    glyf, cmap, out = font["glyf"], font.getBestCmap(), {}
+    for code, name in cmap.items():
+        parts = unicodedata.normalize("NFD", chr(code))
+        if len(parts) == 2 and unicodedata.category(chr(code))[0] == "L" and glyf[name].numberOfContours > 0:
+            base, whole = contours(glyf[cmap[ord(parts[0])]]), contours(glyf[name])
+            if all(c in whole for c in base):
+                out[name] = cmap[ord(parts[0])], [c for c in whole if c not in base]
+    return out
+
+
+def add_empty_hinting(font):
+    """Declare the font hinted, with nothing to do.
+
+    Without this, FreeType's full hinting falls back to its autohinter, which
+    widens text by up to a pixel every few letters."""
+    prep = font["prep"] = newTable("prep")
+    prep.program = Program()
+    prep.program.fromAssembly(["PUSHW[ ]", "511", "SCANCTRL[ ]", "PUSHB[ ]", "4", "SCANTYPE[ ]"])
+    maxp = font["maxp"]
+    maxp.maxStackElements = max(maxp.maxStackElements, 1)
+    maxp.maxZones = max(maxp.maxZones, 1)
+
+
 # --- recipe -----------------------------------------------------------------
 
 def load_donor(path):
@@ -164,7 +194,6 @@ def raise_lowercase(font, old, new):
 def build(recipe):
     files = recipe["sources"]
     font = TTFont(CACHE / files["Selawik"]["file"], recalcTimestamp=False)
-    font.flavor = None
     glyf, cmap, donors, overlaps = font["glyf"], font.getBestCmap(), {}, []
 
     for name in font.getGlyphOrder():
@@ -173,16 +202,10 @@ def build(recipe):
     for tag in HINTING:
         if tag in font:
             del font[tag]
+    accents, char_of = accented(font), {n: chr(u) for u, n in cmap.items()}
     raise_lowercase(font, *recipe["selawik"]["x_height"])
-
-    # weight of Selawik's own letters, accented forms included
-    weights = recipe["selawik"]["tune"]
-    done = set()
-    for code, name in cmap.items():
-        ch = chr(code)
-        base = unicodedata.normalize("NFD", ch)[0] if unicodedata.category(ch)[0] == "L" else ch
-        if glyf[name].numberOfContours > 0 and name not in done and base in weights:
-            tune(glyf, name, *weights[base]); done.add(name)
+    for char, weight in recipe["selawik"]["tune"].items():
+        tune(glyf, cmap[ord(char)], *weight)
 
     for char, r in recipe["glyphs"].items():
         name = cmap[ord(char)]
@@ -198,7 +221,8 @@ def build(recipe):
                 donors[r["donor"]] = load_donor(CACHE / files[r["donor"]]["file"])
             glyf[name] = from_donor(donors[r["donor"]], char, r["box"])
         g = glyf[name]; g.recalcBounds(glyf)
-        tune(glyf, name, *r.get("tune", (0, 0)))
+        if "tune" in r:
+            tune(glyf, name, *r["tune"])
         if "move" in r:
             moves = {(a, b): (c, d) for a, b, c, d in r["move"]}
             missing = set(moves) - {tuple(p) for p in g.coordinates}
@@ -214,11 +238,18 @@ def build(recipe):
             glyf[name] = from_contours(cons)
         if "add" in r:
             glyf[name] = from_contours(contours(glyf[name]) + points(r["add"]))
+        if "add" in r or r.get("merge"):
             overlaps.append(name)
+        if "mark" in r:
+            glyf[name].components[1].x += r["mark"][0]
+            glyf[name].components[1].y += r["mark"][1]
         if "shift" in r:
-            dx, dy = r["shift"]
+            g, (dx, dy) = glyf[name], r["shift"]
             g.coordinates = GlyphCoordinates([(x + dx, y + dy) for x, y in g.coordinates])
         glyf[name].recalcBounds(glyf)
+    for name, (base, marks) in accents.items():
+        if char_of[name] not in recipe["glyphs"]:
+            glyf[name] = from_contours(contours(glyf[base]) + marks)
     if overlaps:
         removeOverlaps(font, glyphNames=overlaps, removeHinting=False)
 
@@ -227,6 +258,8 @@ def build(recipe):
         if g.numberOfContours:
             g.recalcBounds(glyf)
             font["hmtx"][name] = (font["hmtx"][name][0], g.xMin)
+
+    add_empty_hinting(font)
 
     meta = recipe["font"]
     os2, hhea = font["OS/2"], font["hhea"]

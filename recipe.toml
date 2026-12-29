@@ -3,7 +3,7 @@
 
 [font]
 family = "Decaf Sans"
-version = "0.12"
+version = "0.13"
 copyright = "Copyright 2026 Public Works Projects and contributors"
 description = "A user-interface sans assembled from sixteen open-licensed fonts, with advance widths compatible with Selawik. Not affiliated with or endorsed by the authors of those fonts or by Microsoft."
 url = "https://github.com/public-works-projects/decaf-sans"
@@ -16,15 +16,12 @@ descent = 514
 # Selawik declares an x-height of 1024 but draws 974. Stretch it to match.
 x_height = [974, 1024]
 
-# Weight changes to the letters kept from Selawik, and to accented letters it
-# draws separately (so "A" here is for the likes of À). [vertical, horizontal]
+# Weight changes to the letters kept from Selawik. [vertical, horizontal]
 [selawik.tune]
 "0" = [6, 2]
 "5" = [0, 14]
 "8" = [3, 2]
-"A" = [0, 4]
 "B" = [0, 2]
-"C" = [0, 12]
 "D" = [0, -2]
 "E" = [0, -4]
 "F" = [0, -4]
@@ -44,7 +41,6 @@ x_height = [974, 1024]
 "X" = [0, -4]
 "Y" = [0, 10]
 "Z" = [0, 2]
-"c" = [6, 16]
 "f" = [0, 10]
 "p" = [0, 18]
 "q" = [0, 12]
@@ -53,6 +49,11 @@ x_height = [974, 1024]
 "w" = [0, 2]
 "x" = [0, 18]
 "z" = [0, 8]
+"ß" = [3, 18]
+"æ" = [6, 12]
+"þ" = [0, 9]
+"ŋ" = [0, 9]
+"œ" = [6, 18]
 
 
 # --- Donor glyphs ----------------------------------------------------------
@@ -284,6 +285,24 @@ shift = [0, 50]
 shift = [0, 50]
 
 
+# --- Accents moved ---------------------------------------------------------
+
+[glyphs."ì"]
+mark = [37, 0]
+
+[glyphs."í"]
+mark = [-69, 0]
+
+[glyphs."î"]
+mark = [-11, 0]
+
+[glyphs."ï"]
+mark = [-11, 0]
+
+[glyphs."Ľ"]
+mark = [-119, -542]
+
+
 # --- Drawn for this font ---------------------------------------------------
 # Positions were measured from Segoe UI. No outline data was copied.
 
@@ -337,6 +356,14 @@ draw = [
         [144, 1392], [144, 1433, 0], [206, 1497, 0], [251, 1497], [297, 1497, 0], [358, 1433, 0],
         [358, 1392], [358, 1348, 0], [297, 1283, 0], [251, 1283], [206, 1283, 0], [144, 1348, 0],
     ],
+    [
+        [-198, -296], [-130, -340, 0], [-60, -340], [166, -340, 0], [166, 30], [166, 1024],
+        [330, 1024], [330, 30], [330, -482, 0], [-56, -482], [-135, -482, 0], [-198, -455],
+    ],
+]
+
+[glyphs."ȷ"]
+draw = [
     [
         [-198, -296], [-130, -340, 0], [-60, -340], [166, -340, 0], [166, 30], [166, 1024],
         [330, 1024], [330, 30], [330, -482, 0], [-56, -482], [-135, -482, 0], [-198, -455],
@@ -414,6 +441,78 @@ add = [
     ],
 ]
 
+[glyphs."Ç"]
+parts = [["C", 0, 0], ["\u0327", 839, 0]]
+merge = true
+
+[glyphs."ç"]
+parts = [["c", 0, 0], ["\u0327", 772, 0]]
+merge = true
+
+[glyphs."ø"]
+copy = "o"
+add = [
+    [
+        [105, 35], [1037, 1066], [1116, 990], [183, -38],
+    ],
+]
+
+[glyphs."Ą"]
+parts = [["A", 0, 0], ["\u0328", 1239, 0]]
+merge = true
+
+[glyphs."đ"]
+copy = "d"
+add = [
+    [
+        [576, 1329], [1174, 1329], [1174, 1184], [576, 1184],
+    ],
+]
+
+[glyphs."Ę"]
+parts = [["E", 0, 0], ["\u0328", 950, 0]]
+merge = true
+
+[glyphs."ħ"]
+copy = "h"
+add = [
+    [
+        [30, 1343], [628, 1343], [628, 1198], [30, 1198],
+    ],
+]
+
+[glyphs."Į"]
+parts = [["I", 0, 0], ["\u0328", 417, 0]]
+merge = true
+
+[glyphs."Ş"]
+parts = [["S", 0, 0], ["\u0327", 749, 0]]
+merge = true
+
+[glyphs."ş"]
+parts = [["s", 0, 0], ["\u0327", 624, 0]]
+merge = true
+
+[glyphs."Ţ"]
+parts = [["T", 0, 0], ["\u0327", 742, 0]]
+merge = true
+
+[glyphs."ţ"]
+parts = [["t", 0, 0], ["\u0327", 556, 0]]
+merge = true
+
+[glyphs."ŧ"]
+copy = "t"
+add = [
+    [
+        [43, 718], [641, 718], [641, 566], [43, 566],
+    ],
+]
+
+[glyphs."Ų"]
+parts = [["U", 0, 0], ["\u0328", 833, 0]]
+merge = true
+
 [glyphs.":"]
 parts = [[".", 0, 0], [".", 0, 843]]
 
@@ -425,10 +524,10 @@ parts = [[",", 0, 0], [".", 2, 843]]
 # Pinned by URL and hash. tools/fetch.py refuses anything else.
 
 [sources."Selawik"]
-file = "Selawik-Latin-Regular.woff2"
-url = "https://registry.npmjs.org/@fontsource/selawik/-/selawik-6.0.0.tgz"
-member = "package/files/selawik-latin-400-normal.woff2"
-sha256 = "960eac747212def1b2a5c60a0d9f87a9ded6d73ba5245e72ed6761e037f0c1ad"
+file = "selawk.ttf"
+url = "https://github.com/microsoft/Selawik/releases/download/1.01/Selawik_Release.zip"
+member = "selawk.ttf"
+sha256 = "e9d98518d8ac2817782a9a382430463a2e0793ea68350b695bb727d9a830ee1c"
 copyright = "Copyright 2015, Microsoft Corporation (www.microsoft.com), with Reserved Font Name Selawik.  All Rights Reserved.  Selawik is a trademark of Microsoft Corporation in the United States and/or other countries."
 
 [sources."Actor"]

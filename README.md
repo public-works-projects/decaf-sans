@@ -6,18 +6,21 @@ A user-interface sans that looks and measures like Segoe UI, without the restric
 
 Segoe UI is licensed with Windows and can't be bundled with other software. [Selawik](https://github.com/microsoft/Selawik), Microsoft's open replacement, matches its letter widths but not its shapes. Decaf Sans keeps the widths and replaces most of the shapes, using glyphs from sixteen open-licensed fonts, resized and reweighted to sit together.
 
-- **Same widths as Selawik**, for every glyph, so layouts built around Segoe UI don't move.
+- **Same advance widths as Selawik**, for every character. Selawik's match Segoe UI's (except `ľ`), so text takes up the same horizontal space wherever the renderer uses them as they are. See [Widths in practice](#widths-in-practice).
 - **Full-height lowercase.** Selawik's is about 5% shorter than it declares.
-- **No hinting**, so renderers that force hinting have nothing to distort.
+- **Unhinted outlines**, so renderers that force hinting have nothing to distort.
+- **348 characters**, covering Western and Central European languages and Turkish.
 - **Open.** SIL Open Font License 1.1.
 
 ## Status
 
-Version 0.12, regular weight only. Known gaps:
+Version 0.13, regular weight only. Known gaps:
 
 - No bold, italic or other weights
 - No kerning work yet
-- Accented letters don't all share the redrawn base shapes
+- The uppercase `K` needs redrawing
+- Many symbols outside ASCII, such as `©`, `®`, `«` and the fractions, are still Selawik's and look heavy
+- No arrows, check mark, minus sign, `π`, `₹` or `₽`
 - Not yet reviewed at 12px in a real application
 
 ## Use
@@ -45,6 +48,17 @@ On the web:
 }
 body { font-family: "Segoe UI", "Decaf Sans", sans-serif; }
 ```
+
+## Widths in practice
+
+The advance widths stored in the font are exact, but a renderer can round them. With FreeType's full hinting, 0.12 ran up to 10px wide on a 12px menu item. Since 0.13 the test phrases come out the same width as Segoe UI with full hinting at 12, 14 and 16px.
+
+Two differences remain:
+
+- **Kerning.** Segoe UI has kerning and Decaf Sans doesn't, so pairs like "Ta" sit wider wherever kerning is on.
+- **Line height.** It follows Segoe UI's metrics, so it is taller than Selawik's.
+
+If a layout depends on exact widths, test it with the renderer you ship.
 
 ## Build
 
