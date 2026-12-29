@@ -2,6 +2,10 @@
 
 Versions before 0.12 were not published.
 
+## 0.21
+- `3`: restored a pixel row at its lower end at 12px.
+- The backtick is now hinted.
+
 ## 0.20
 - Added kerning for pairs that start with a capital, such as `To`, `Ty`, `Yo` and `AV`. Accented letters are included.
 - New automatic test: kerned letters never touch, and lowercase, digits and punctuation are not kerned.

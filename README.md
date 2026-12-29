@@ -14,7 +14,7 @@ Segoe UI is licensed with Windows and can't be bundled with other software. [Sel
 
 ## Status
 
-Version 0.20, regular weight only. Known gaps:
+Version 0.21, regular weight only. Known gaps:
 
 - No bold, italic or other weights
 - Kerning covers only pairs that start with a capital
