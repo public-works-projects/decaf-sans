@@ -3,7 +3,7 @@
 
 [font]
 family = "Decaf Sans"
-version = "0.13"
+version = "0.14"
 copyright = "Copyright 2026 Public Works Projects and contributors"
 description = "A user-interface sans assembled from sixteen open-licensed fonts, with advance widths compatible with Selawik. Not affiliated with or endorsed by the authors of those fonts or by Microsoft."
 url = "https://github.com/public-works-projects/decaf-sans"
@@ -133,6 +133,11 @@ donor = "Libre Franklin"
 box = [98, 0, 1010, 1434]
 tune = [0, 3]
 
+[glyphs."K"]
+donor = "Mooli"
+box = [188, 0, 1186, 1434]
+tune = [-6, 0]
+
 [glyphs."&"]
 donor = "Mooli"
 box = [119, -23, 1598, 1458]
@@ -203,11 +208,6 @@ move = [
 donor = "Noto Sans Hebrew"
 box = [14, -482, 981, 1024]
 tune = [3, -3]
-
-[glyphs."K"]
-donor = "Red Hat Mono"
-box = [188, 0, 1179, 1484]
-tune = [0, 8]
 
 [glyphs.","]
 donor = "Red Hat Mono"

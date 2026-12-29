@@ -14,11 +14,10 @@ Segoe UI is licensed with Windows and can't be bundled with other software. [Sel
 
 ## Status
 
-Version 0.13, regular weight only. Known gaps:
+Version 0.14, regular weight only. Known gaps:
 
 - No bold, italic or other weights
 - No kerning work yet
-- The uppercase `K` needs redrawing
 - Many symbols outside ASCII, such as `©`, `®`, `«` and the fractions, are still Selawik's and look heavy
 - No arrows, check mark, minus sign, `π`, `₹` or `₽`
 - Not yet reviewed at 12px in a real application

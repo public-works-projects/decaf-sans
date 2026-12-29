@@ -36,6 +36,8 @@ from fontTools.varLib import instancer
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CACHE = ROOT / "sources" / "cache"
 OUT = ROOT / "fonts" / "DecafSans-Regular.ttf"
+CAP_HEIGHT = 1434
+FLAT_CAPITALS = "ABDEFHIJKLMNPRTUVWXYZ"  # the rest are round and overshoot
 HINTING = ("fpgm", "prep", "cvt ", "hdmx", "VDMX", "LTSH", "DSIG")
 
 
@@ -129,10 +131,15 @@ def tune(glyf, name, wx, wy):
 def accented(font):
     """Accented letters drawn as one glyph with a separate base letter inside: {name: (base, marks)}"""
     glyf, cmap, out = font["glyf"], font.getBestCmap(), {}
+
+    def same_start(con):                        # outlines can start at any point
+        i = con.index(min(con))
+        return con[i:] + con[:i]
+
     for code, name in cmap.items():
         parts = unicodedata.normalize("NFD", chr(code))
         if len(parts) == 2 and unicodedata.category(chr(code))[0] == "L" and glyf[name].numberOfContours > 0:
-            base, whole = contours(glyf[cmap[ord(parts[0])]]), contours(glyf[name])
+            base, whole = ([same_start(c) for c in contours(glyf[n])] for n in (cmap[ord(parts[0])], name))
             if all(c in whole for c in base):
                 out[name] = cmap[ord(parts[0])], [c for c in whole if c not in base]
     return out
@@ -149,6 +156,15 @@ def add_empty_hinting(font):
     maxp = font["maxp"]
     maxp.maxStackElements = max(maxp.maxStackElements, 1)
     maxp.maxZones = max(maxp.maxZones, 1)
+
+
+def check_capitals(font):
+    """Stop if a flat-topped capital doesn't line up with the others."""
+    glyf, cmap = font["glyf"], font.getBestCmap()
+    tops = {c: glyf[cmap[ord(c)]].yMax for c in FLAT_CAPITALS}
+    wrong = {c: y for c, y in tops.items() if abs(y - CAP_HEIGHT) > 4}
+    if wrong:
+        sys.exit(f"capitals should be {CAP_HEIGHT} units tall: {wrong}")
 
 
 # --- recipe -----------------------------------------------------------------
@@ -259,6 +275,7 @@ def build(recipe):
             g.recalcBounds(glyf)
             font["hmtx"][name] = (font["hmtx"][name][0], g.xMin)
 
+    check_capitals(font)
     add_empty_hinting(font)
 
     meta = recipe["font"]

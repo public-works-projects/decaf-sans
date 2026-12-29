@@ -2,6 +2,11 @@
 
 Versions before 0.12 were not published.
 
+## 0.14
+- New `K`, from Mooli. The old one was taller than the other capitals.
+- `Ķ` and `Ŗ` now use the finished `K` and `R`.
+- The build stops if a flat-topped capital is the wrong height.
+
 ## 0.13
 - Text is no longer too wide under FreeType's full hinting.
 - 134 more characters: Selawik's Central European, Baltic and Turkish letters and a few symbols. The base is now Microsoft's complete release instead of a Latin subset.

@@ -13,12 +13,12 @@ Anything not listed is from Selawik, with weight adjusted on many letters and th
 | Gothic A1 | `@` | |
 | Hind Mysuru | `C` `c` `g` `m` `s` | |
 | Libre Franklin | `7` | |
-| Mooli | `&` | Right arm and foot redrawn |
+| Mooli | `K` `&` | Right arm and foot of `&` redrawn |
 | Mulish | `b` `d` `u` | |
 | Nata Sans | `J` | |
 | Noto Sans Display | `a` `3` `6` `9` | `a` and `3` recut |
 | Noto Sans Hebrew | `y` | |
-| Red Hat Mono | `K` `,` `;` | The comma is also the tail of `;` |
+| Red Hat Mono | `,` `;` | The comma is also the tail of `;` |
 | Reddit Mono | `h` `k` | |
 | Strichpunkt Sans | `%` | |
 
