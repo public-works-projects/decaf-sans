@@ -2,6 +2,9 @@
 
 Versions before 0.12 were not published.
 
+## 0.26
+- Regular: `Kc`, `Kd`, `Ke` and `Kg` are kerned less tightly, as in "Public Key".
+
 ## 0.25
 - Regular: `V` and `Y` before lowercase letters are back to their 0.22 kerning. The new `p` and `q` had loosened them.
 - Bold: round letters are sharper at 21px, and `g` and `@` at 12px.

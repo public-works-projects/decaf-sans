@@ -3,7 +3,7 @@
 
 [font]
 family = "Decaf Sans"
-version = "0.25"
+version = "0.26"
 copyright = "Copyright 2026 Public Works Projects and contributors"
 description = "A user-interface sans assembled from open-licensed fonts, with advance widths compatible with Selawik. Not affiliated with or endorsed by the authors of those fonts or by Microsoft."
 url = "https://github.com/public-works-projects/decaf-sans"
@@ -100,7 +100,7 @@ adjust = [
     ["R", "cdegoq", -40], ["P", "acdegoq", -40], ["S", "ty", -40],
     ["C", "vwy", 30], ["C", "cdegoqt", 20],
     ["T", "a", -40], ["T", "y", -20], ["T", "x", -60], ["T", "f", -50], ["T", "u", 120],
-    ["Y", "u", 80], ["A", "W", -60], ["W", "acdegoq", -40], ["V", "acdegoq", -40], ["VY", "mnpr", -10],
+    ["Y", "u", 80], ["A", "W", -60], ["W", "acdegoq", -40], ["V", "acdegoq", -40], ["VY", "mnpr", -10], ["K", "cdeg", 20],
 ]
 
 [selawik]
