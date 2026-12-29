@@ -32,5 +32,5 @@ Drawn or edited by hand at positions measured from Segoe UI:
 
 - **Redrawn:** `1` `2` `j` `?` `(` `)` `/` `\` `_` `` ` ``
 - **Partly redrawn:** `Q` (this font's `O` with a new tail), `R` (leg), `&` (arm and foot)
-- **Reshaped:** `a` `e` `f` `t` `G` `3` `!` `"` `'`
+- **Reshaped:** `a` `e` `f` `t` `G` `S` `3` `!` `"` `'`
 - **Moved or resized:** `-` `–` `—` `~`, the dots of `i` `j` `:` `;`, and the accents of `ì` `í` `î` `ï` `Ľ`

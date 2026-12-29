@@ -2,6 +2,10 @@
 
 Versions before 0.12 were not published.
 
+## 0.17
+- `S`: straight stroke ends, more room on the left, and the same height as the other round capitals.
+- `R`: lighter where the leg meets the bowl.
+
 ## 0.16
 - Added hinting for height only. Before this, capitals looked shorter than Segoe UI's at 11 to 12px, and horizontal strokes were blurry.
 - The automatic test now checks heights as well as widths.
