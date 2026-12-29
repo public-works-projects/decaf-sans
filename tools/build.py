@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
-"""Build Decaf Sans from Selawik and its donor fonts, following recipe.toml.
+"""Build Decaf Sans from Selawik and its donor fonts, following recipe.toml and recipe-bold.toml.
 
     pip install -r requirements.txt
     python tools/fetch.py          # download the pinned source fonts
-    python tools/build.py          # write fonts/DecafSans-Regular.ttf
-    python tools/build.py --check  # build and compare with the committed font
+    python tools/build.py          # write the fonts in fonts/
+    python tools/build.py --check  # build and compare with the committed fonts
 
 Steps for each glyph, in this order (all optional):
     draw / copy / parts   start from points, another glyph, or placed glyphs
-    donor + box           take the glyph from a donor, scaled to fit the box
+    donor + box           take the glyph from a donor, scaled to fit the box. `wght` picks
+                          the weight of a variable donor. The bold can use the finished
+                          regular as a donor, under the name "Decaf Sans"
+    from + flip           use another letter of the donor, mirrored left-right and / or
+                          top-bottom: "d" flipped both ways is a "p"
     tune = [x, y]         trim that many units from vertical / horizontal strokes
     move                  [x, y, new x, new y] for single points
-    splice                replace a run of points in one contour
+    splice                replace a run of points in one contour, or a list of such runs
     add                   extra contours, merged into the shape
     merge = true          merge overlapping parts
     mark = [x, y]         move the accent of an accented letter
@@ -24,6 +28,7 @@ import argparse, io, pathlib, sys, tomllib, unicodedata
 import numpy as np
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
+from fontTools.pens.reverseContourPen import ReverseContourPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
@@ -36,7 +41,7 @@ from kerning import kern
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CACHE = ROOT / "sources" / "cache"
-OUT = ROOT / "fonts" / "DecafSans-Regular.ttf"
+RECIPES = ("recipe.toml", "recipe-bold.toml")      # the bold uses the finished regular
 CAP_HEIGHT = 1434
 FLAT_CAPITALS = "ABDEFHIJKLMNPRTUVWXYZ"  # the rest are round and overshoot
 HINTING = ("fpgm", "prep", "cvt ", "hdmx", "VDMX", "LTSH", "DSIG")
@@ -165,15 +170,22 @@ def load_donor(path):
     return font
 
 
-def from_donor(font, char, box):
-    glyphs, name = font.getGlyphSet(), font.getBestCmap()[ord(char)]
+def from_donor(font, char, box, wght=None, flip=(False, False)):
+    glyphs, name = font.getGlyphSet(location={"wght": wght} if wght else None), font.getBestCmap()[ord(char)]
     pen = BoundsPen(glyphs); glyphs[name].draw(pen)
     x0, y0, x1, y1 = pen.bounds
     X0, Y0, X1, Y1 = box
     sx, sy = (X1 - X0) / (x1 - x0), (Y1 - Y0) / (y1 - y0)
     rec, out = DecomposingRecordingPen(glyphs), TTGlyphPen(None)
     glyphs[name].draw(rec)
+    if flip[0]:
+        x0, sx = x1, -sx
+    if flip[1]:
+        y0, sy = y1, -sy
+    if flip[0] != flip[1]:                      # mirroring once reverses the direction of the path
+        pen, out = out, ReverseContourPen(out)
     rec.replay(TransformPen(out, (sx, 0, 0, sy, X0 - x0 * sx, Y0 - y0 * sy)))
+    out = pen if flip[0] != flip[1] else out
     g = out.glyph(); g.coordinates.toInt()
     return g
 
@@ -195,10 +207,10 @@ def raise_lowercase(font, old, new):
             g.recalcBounds(glyf)
 
 
-def build(recipe):
+def build(recipe, regular=None, credited=None):
     files = recipe["sources"]
     font = TTFont(CACHE / files["Selawik"]["file"], recalcTimestamp=False)
-    glyf, cmap, donors, overlaps = font["glyf"], font.getBestCmap(), {}, []
+    glyf, cmap, donors, overlaps = font["glyf"], font.getBestCmap(), {"Decaf Sans": regular}, []
 
     for name in font.getGlyphOrder():
         if hasattr(glyf[name], "program"):
@@ -222,8 +234,10 @@ def build(recipe):
                 for part, dx, dy in r["parts"] for con in contours(glyf[cmap[ord(part)]])])
         elif "donor" in r:
             if r["donor"] not in donors:
-                donors[r["donor"]] = load_donor(CACHE / files[r["donor"]]["file"])
-            glyf[name] = from_donor(donors[r["donor"]], char, r["box"])
+                path = CACHE / files[r["donor"]]["file"]
+                donors[r["donor"]] = TTFont(path) if "wght" in r else load_donor(path)
+            glyf[name] = from_donor(donors[r["donor"]], r.get("from", char), r["box"], r.get("wght"),
+                                    r.get("flip", (False, False)))
         g = glyf[name]; g.recalcBounds(glyf)
         if "tune" in r:
             tune(glyf, name, *r["tune"])
@@ -234,11 +248,12 @@ def build(recipe):
                 sys.exit(f"{char}: no such points: {sorted(missing)}")
             g.coordinates = GlyphCoordinates([moves.get(tuple(p), tuple(p)) for p in g.coordinates])
         if "splice" in r:
-            s, cons = r["splice"], contours(g)
-            con = cons[s["contour"]]
-            xy = [p[:2] for p in con]
-            i, j = xy.index(tuple(s["after"])), xy.index(tuple(s["before"]))
-            cons[s["contour"]] = con[:i + 1] + points([s["points"]])[0] + con[j:]
+            cons = contours(g)
+            for s in r["splice"] if isinstance(r["splice"], list) else [r["splice"]]:
+                con = cons[s["contour"]]
+                xy = [p[:2] for p in con]
+                i, j = xy.index(tuple(s["after"])), xy.index(tuple(s["before"]))
+                cons[s["contour"]] = con[:i + 1] + points([s["points"]])[0] + (con[j:] if j else [])
             glyf[name] = from_contours(cons)
         if "add" in r:
             glyf[name] = from_contours(contours(glyf[name]) + points(r["add"]))
@@ -255,6 +270,8 @@ def build(recipe):
         if char_of[name] not in recipe["glyphs"]:
             glyf[name] = from_contours(contours(glyf[base]) + marks)
     if overlaps:
+        for name in overlaps:                   # merging places outlines by their left margin
+            font["hmtx"][name] = (font["hmtx"][name][0], glyf[name].xMin)
         removeOverlaps(font, glyphNames=overlaps, removeHinting=False)
 
     for name in font.getGlyphOrder():
@@ -275,10 +292,12 @@ def build(recipe):
     hhea.lineGap = os2.sTypoLineGap = 0
     os2.achVendID, os2.fsType = "NONE", 0
     font["head"].fontRevision = float(meta["version"])
-    credits = " / ".join(f"{k}: {v['copyright']}" for k, v in files.items())
+    credits = " / ".join(f"{k}: {v['copyright']}" for k, v in {**(credited or {}), **files}.items())
+    style = meta.get("style", "Regular")
+    full = meta["family"] + ("" if style == "Regular" else f" {style}")
     names = {0: f"{meta['copyright']}. Contains modified glyphs from: {credits}",
-             1: meta["family"], 2: "Regular", 3: f"{meta['version']};DecafSans-Regular", 4: meta["family"],
-             5: f"Version {meta['version']}", 6: "DecafSans-Regular", 10: meta["description"],
+             1: meta["family"], 2: style, 3: f"{meta['version']};DecafSans-{style}", 4: full,
+             5: f"Version {meta['version']}", 6: f"DecafSans-{style}", 10: meta["description"],
              11: meta["url"], 13: meta["license"], 14: meta["license_url"]}
     font["name"].names = []
     for i, text in names.items():
@@ -289,14 +308,19 @@ def build(recipe):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--check", action="store_true", help="compare with the committed font instead of writing it")
+    ap.add_argument("--check", action="store_true", help="compare with the committed fonts instead of writing them")
     args = ap.parse_args()
-    data = build(tomllib.loads((ROOT / "recipe.toml").read_text(encoding="utf-8")))
-    if args.check:
-        if data != OUT.read_bytes():
-            sys.exit(f"{OUT.relative_to(ROOT)} does not match the recipe")
-        print("ok: the committed font matches the recipe")
-    else:
-        OUT.parent.mkdir(exist_ok=True)
-        OUT.write_bytes(data)
-        print(f"wrote {OUT.relative_to(ROOT)} ({len(data):,} bytes)")
+    regular = credited = None
+    for file in RECIPES:
+        recipe = tomllib.loads((ROOT / file).read_text(encoding="utf-8"))
+        out = ROOT / "fonts" / f"DecafSans-{recipe['font'].get('style', 'Regular')}.ttf"
+        data = build(recipe, regular, credited)
+        regular, credited = regular or TTFont(io.BytesIO(data)), credited or recipe["sources"]
+        if args.check:
+            if data != out.read_bytes():
+                sys.exit(f"{out.relative_to(ROOT)} does not match {file}")
+            print(f"ok: {out.relative_to(ROOT)} matches {file}")
+        else:
+            out.parent.mkdir(exist_ok=True)
+            out.write_bytes(data)
+            print(f"wrote {out.relative_to(ROOT)} ({len(data):,} bytes)")

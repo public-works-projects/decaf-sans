@@ -2,6 +2,12 @@
 
 Versions before 0.12 were not published.
 
+## 0.23
+- **Decaf Sans Bold**, with the widths of Selawik Bold, its own kerning and small-size hinting.
+- Regular: new `p` `q` `6` `9`, with rounder counters.
+- Regular: `Ş` and `ş` were a little too far left.
+- The build and tests cover both fonts.
+
 ## 0.22
 - Kerning: `Ta`, `Tf`, `Tx`, `Ty`, `St`, `AW` and `V` and `W` before round letters are tighter. `Tu` and `Yu` are looser, and `Co` is no longer kerned.
 

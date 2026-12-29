@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare Decaf Sans with a reference font, glyph by glyph.
 
-    python tools/compare.py path/to/reference.ttf [--chars "abc123"] [--csv]
+    python tools/compare.py path/to/reference.ttf [--style Bold] [--chars "abc123"] [--csv]
 
 overlap  shared ink / combined ink at the same size and origin (1 = identical)
 ink      difference in total ink (weight)
@@ -15,7 +15,7 @@ import numpy as np
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont
 
-FONT = pathlib.Path(__file__).resolve().parent.parent / "fonts" / "DecafSans-Regular.ttf"
+FONTS = pathlib.Path(__file__).resolve().parent.parent / "fonts"
 SIZE = 1024
 
 def ink(font, ch):
@@ -29,8 +29,10 @@ def advance(tt, ch):
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("reference")
 ap.add_argument("--chars", default=string.ascii_letters + string.digits + string.punctuation)
+ap.add_argument("--style", default="Regular", choices=["Regular", "Bold"])
 ap.add_argument("--csv", action="store_true", help="write CSV to standard output")
 a = ap.parse_args()
+FONT = FONTS / f"DecafSans-{a.style}.ttf"
 
 ours, ref = ImageFont.truetype(str(FONT), SIZE), ImageFont.truetype(a.reference, SIZE)
 to, tr = TTFont(FONT), TTFont(a.reference)

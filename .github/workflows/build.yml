@@ -16,3 +16,4 @@ jobs:
       - run: python tools/test_rendering.py
       - run: python tools/test_kerning.py
       - run: python tools/compare.py fonts/DecafSans-Regular.ttf --chars "A B"
+      - run: python tools/compare.py fonts/DecafSans-Bold.ttf --style Bold --chars "A B"

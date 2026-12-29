@@ -3,9 +3,9 @@
 
 [font]
 family = "Decaf Sans"
-version = "0.22"
+version = "0.23"
 copyright = "Copyright 2026 Public Works Projects and contributors"
-description = "A user-interface sans assembled from sixteen open-licensed fonts, with advance widths compatible with Selawik. Not affiliated with or endorsed by the authors of those fonts or by Microsoft."
+description = "A user-interface sans assembled from open-licensed fonts, with advance widths compatible with Selawik. Not affiliated with or endorsed by the authors of those fonts or by Microsoft."
 url = "https://github.com/public-works-projects/decaf-sans"
 license = "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org"
 license_url = "https://openfontlicense.org"
@@ -49,7 +49,6 @@ skip = "*"          # looks better without it
 # Strokes to move up or down a row, where plain rounding doesn't give the row
 # Segoe UI uses: [size, stroke counted from the top, rows]
 [hinting.nudge]
-"\"" = [[9, 0, 1], [11, 0, 1], [15, 0, 1], [16, 0, -1]]
 "#" = [[9, 2, -1], [10, 2, -1], [11, 1, 1], [12, 0, 1], [14, 1, 1], [19, 0, -1], [23, 0, -1]]
 "$" = [[9, 0, 1], [16, 0, -1], [22, 0, 1]]
 "%" = [[9, 0, 1], [10, 1, 1], [12, 0, 1], [13, 1, 1], [15, 0, 1], [16, 1, 1], [18, 0, -1], [18, 1, 1], [19, 0, -1], [19, 1, 1], [21, 0, -1], [21, 1, 1], [24, 0, -1], [24, 1, 1]]
@@ -74,6 +73,7 @@ skip = "*"          # looks better without it
 "Q" = [[16, 0, 1], [17, 0, 1], [18, 0, 1]]
 "S" = [[9, 0, 1], [12, 1, 1], [13, 0, -1], [19, 1, 1], [21, 0, 1], [21, 1, 1]]
 "[" = [[9, 0, 1], [15, 0, 1], [22, 0, -1], [23, 0, -1], [24, 0, -1]]
+"\"" = [[9, 0, 1], [11, 0, 1], [15, 0, 1], [16, 0, -1]]
 "]" = [[9, 0, 1], [15, 0, 1], [22, 0, -1], [23, 0, -1], [24, 0, -1]]
 "_" = [[9, 0, 1], [10, 0, 1]]
 "a" = [[11, 0, 1], [11, 1, 1], [12, 0, 1], [17, 0, 1], [18, 0, 1], [19, 1, 1], [21, 0, 1], [22, 0, 1], [23, 0, 1], [24, 0, 1]]
@@ -133,8 +133,6 @@ x_height = [974, 1024]
 "Y" = [0, 10]
 "Z" = [0, 2]
 "f" = [0, 10]
-"p" = [0, 18]
-"q" = [0, 12]
 "t" = [0, 8]
 "v" = [0, 12]
 "w" = [0, 2]
@@ -263,6 +261,38 @@ donor = "Mulish"
 box = [144, -24, 994, 1024]
 tune = [0, 3]
 
+[glyphs."p"]
+donor = "Mulish"
+from = "d"
+flip = [true, true]
+wght = 375
+box = [166, -471, 1108, 1048]
+tune = [-8, -4]
+merge = true
+
+[glyphs."q"]
+donor = "Mulish"
+from = "b"
+flip = [true, true]
+wght = 375
+box = [96, -471, 1040, 1048]
+tune = [-8, -4]
+merge = true
+
+[glyphs."6"]
+donor = "Noto Sans Oriya"
+wght = 375
+box = [111, -24, 1022, 1458]
+tune = [-8, 0]
+merge = true
+
+[glyphs."9"]
+donor = "Noto Sans Oriya"
+wght = 400
+box = [94, -24, 1004, 1458]
+tune = [0, 4]
+merge = true
+
 [glyphs."J"]
 donor = "Nata Sans"
 box = [20, -24, 555, 1434]
@@ -279,16 +309,6 @@ move = [
     [174, 1350, 215, 1398], [292, 1419, 305, 1432], [438, 1458, 420, 1458], [523, 1458, 502, 1458],
     [720, 1458, 695, 1458], [914, 1258, 898, 1258],
 ]
-
-[glyphs."6"]
-donor = "Noto Sans Display"
-box = [111, -25, 1022, 1458]
-tune = [6, 3]
-
-[glyphs."9"]
-donor = "Noto Sans Display"
-box = [94, -25, 1004, 1458]
-tune = [6, 0]
 
 [glyphs."a"]
 donor = "Noto Sans Display"
@@ -709,6 +729,12 @@ file = "NotoSansHebrew[wdth,wght].ttf"
 url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/notosanshebrew/NotoSansHebrew%5Bwdth%2Cwght%5D.ttf"
 sha256 = "7ef36a2c3593758cdb622e1bdef4f84523e92fbc3ccc667438dd80ff54c2de88"
 copyright = "Copyright 2024 The Noto Project Authors (https://github.com/notofonts/hebrew)"
+
+[sources."Noto Sans Oriya"]
+file = "NotoSansOriya[wdth,wght].ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/notosansoriya/NotoSansOriya%5Bwdth%2Cwght%5D.ttf"
+sha256 = "910342275d619081b896b4ed25fd9ad6ff320c25591b810de1fcc4beb153ba82"
+copyright = "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/oriya)"
 
 [sources."Red Hat Mono"]
 file = "RedHatMono[wght].ttf"

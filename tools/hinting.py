@@ -27,6 +27,11 @@ FIRST_SIZE = 9                          # nudges cover 9 to 24 pixels
 PLAIN_MARKS = "\u0304\u0307\u0308"     # macron and dots; the others are too small to reshape
 TOP, BOTTOM = 1, -1                     # is the edge the top or the bottom of its stroke?
 
+# Sizes in font units, for the regular. [hinting] in the bold recipe has its own.
+SIZES = {"stroke": [60, 240],            # thickness of horizontal strokes
+         "dots": [195, 240],             # height of dots
+         "dot_heights": [225, 214]}      # periods, and dots on i and j
+
 
 def accents(glyph, cap):
     """Contours that lie entirely above the capital height."""
@@ -67,7 +72,7 @@ def edges(glyph, ignore=()):
     return sorted(out, key=lambda e: e[0])
 
 
-def stroke_ends(glyph, es, partner, ignore=()):
+def stroke_ends(glyph, es, partner, ignore=(), thick=240):
     """Inner corners of strokes that end in a vertical cut, such as the top of "s"."""
     used = {p for e in es for p in e[4]}
     strokes = [(es[i][0] + es[j][0]) / 2 for i, j in partner.items() if i < j]
@@ -78,7 +83,7 @@ def stroke_ends(glyph, es, partner, ignore=()):
             a, b = start + i, start + (i + 1) % n
             (xa, ya), (xb, yb) = glyph.coordinates[a], glyph.coordinates[b]
             if (strokes and glyph.flags[a] & glyph.flags[b] & 1 and abs(xa - xb) <= 6
-                    and 90 <= abs(ya - yb) <= 240 and a not in used and b not in used):
+                    and 90 <= abs(ya - yb) <= thick and a not in used and b not in used):
                 middle = (ya + yb) / 2
                 if any(abs(y - e[0]) <= 8 for y in (ya, yb) for e in es):
                     continue            # the end of a straight bar
@@ -100,7 +105,9 @@ def zone_of(y, side, heights, lowercase=True):
             return name
 
 
-def program(glyph, heights, lowercase=True, nudges=()):
+def program(glyph, heights, lowercase=True, nudges=(), sizes=SIZES):
+    thin, thick = sizes["stroke"]
+    small_dot, large_dot = sizes["dots"]
     above = accents(glyph, heights["cap"])
     if len(above) == len(glyph.endPtsOfContours):
         above = []
@@ -113,7 +120,7 @@ def program(glyph, heights, lowercase=True, nudges=()):
     partner = {}                        # top edge <-> bottom edge of the same stroke
     for i, (y, side, x0, x1, _) in enumerate(es):
         if side == TOP:
-            below = [j for j, e in enumerate(es) if e[1] == BOTTOM and 60 <= y - e[0] <= 240
+            below = [j for j, e in enumerate(es) if e[1] == BOTTOM and thin <= y - e[0] <= max(thick, large_dot)
                      and min(x1, e[3]) - max(x0, e[2]) > 0 and j not in partner]
             if below:
                 j = max(below, key=lambda j: es[j][0])
@@ -130,7 +137,7 @@ def program(glyph, heights, lowercase=True, nudges=()):
         """Place the other edge of a stroke, at least one pixel away."""
         j = partner.get(i)
         if j is not None and j not in done:
-            if 195 <= abs(es[i][0] - es[j][0]) <= 240:
+            if small_dot <= abs(es[i][0] - es[j][0]) <= large_dot:
                 small = min(es[i][0], es[j][0]) > heights["x"] + 100
                 code.extend(["PUSH[ ]", f"{es[j][4][0]} {SMALL_DOT if small else DOT}", "MIRP[11000]"])
             else:
@@ -164,7 +171,7 @@ def program(glyph, heights, lowercase=True, nudges=()):
         nudge(p, stroke)
         align(i); follow(i)
         stroke += 1
-    for p in stroke_ends(glyph, es, partner, above):
+    for p in stroke_ends(glyph, es, partner, above, thick):
         code.extend(["PUSH[ ]", str(p), "MDAP[1]"])
         nudge(p, stroke)
         stroke += 1
@@ -179,6 +186,7 @@ def program(glyph, heights, lowercase=True, nudges=()):
 
 def hint(font, settings):
     heights = {z: settings["heights"][z] for z in ZONES}
+    sizes = {k: settings.get(k, v) for k, v in SIZES.items()}
     glyf, cmap = font["glyf"], font.getBestCmap()
     skipped = {cmap[ord(c)] for c in settings["skip"]}
     skipped |= {n for u, n in cmap.items() if unicodedata.combining(chr(u)) and chr(u) not in PLAIN_MARKS}
@@ -189,22 +197,22 @@ def hint(font, settings):
             g.program = Program()
             char = unicodedata.normalize("NFD", names.get(name, " "))[0]
             g.program.fromAssembly([] if name in skipped else program(
-                g, heights, char.islower() or char in ":;", settings["nudge"].get(char, ())))
+                g, heights, char.islower() or char in ":;", settings["nudge"].get(char, ()), sizes))
             longest = max(longest, len(g.program.getBytecode()))
 
     cvt = font["cvt "] = newTable("cvt ")
-    cvt.values = array("h", [heights[z] for z in ZONES] + [225, 214])
+    cvt.values = array("h", [heights[z] for z in ZONES] + sizes["dot_heights"])
     code = ["PUSH[ ]", "0", "SDS[ ]"]    # nudges are whole pixels
     code += ["PUSHW[ ]", "511", "SCANCTRL[ ]", "PUSHB[ ]", "4", "SCANTYPE[ ]"]
-    sizes = settings["pixels"]
+    pixels = settings["pixels"]
     for i in range(1, len(cvt.values)):      # by default, round to the nearest pixel
         code += ["PUSH[ ]", f"{i} {i}", "RCVT[ ]", "ROUND[00]", "WCVTP[ ]"]
-    for size, rows in sizes.items():
+    for size, rows in pixels.items():
         code += ["MPPEM[ ]", "PUSH[ ]", size, "EQ[ ]", "IF[ ]"]
         for i, row in enumerate(rows, 1):
             code += ["PUSH[ ]", f"{i} {row * 64}", "WCVTP[ ]"]
         code += ["EIF[ ]"]
-    small, large = min(map(int, sizes)), settings["max_size"]
+    small, large = min(map(int, pixels)), settings["max_size"]
     code += ["MPPEM[ ]", "PUSH[ ]", str(small), "LT[ ]", "MPPEM[ ]", "PUSH[ ]", str(large), "GT[ ]", "OR[ ]",
              "IF[ ]", "PUSH[ ]", "1 1", "INSTCTRL[ ]", "EIF[ ]"]
     prep = font["prep"] = newTable("prep")

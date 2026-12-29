@@ -5,6 +5,8 @@ Decaf Sans contains modified glyphs from the following fonts:
 Selawik: Copyright 2015, Microsoft Corporation (www.microsoft.com), with Reserved Font Name Selawik.  All Rights Reserved.  Selawik is a trademark of Microsoft Corporation in the United States and/or other countries.
 Actor: Copyright (c) 2011, Thomas Junold <hallo@buerofueraufmerksamkeit.de>, with Reserved Font Name "Actor".
 Asap Sharp: Copyright 2026 The Asap Sharp Project Authors (https://github.com/Omnibus-Type/Asap_Sharp)
+Be Vietnam Pro: Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro)
+Encode Sans: Copyright 2020 The Encode Project Authors (https://github.com/thundernixon/Encode-Sans), with Reserved Font Name 'Encode Sans'.
 Figtree: Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
 Gantari: Copyright 2022 The Gantari Project Authors (https://github.com/Lafontype/Gantari)
 Gothic A1: (C) Copyright HanYang I&C Co.,Ltd. All rights reserved.
@@ -15,9 +17,13 @@ Mulish: Copyright 2016 The Mulish Project Authors (https://github.com/googlefont
 Nata Sans: Copyright 2025 The Nata Sans Project Authors (https://github.com/dnlzqn/nata-sans)
 Noto Sans Display: Copyright 2015 Google Inc. All Rights Reserved.
 Noto Sans Hebrew: Copyright 2024 The Noto Project Authors (https://github.com/notofonts/hebrew)
+Noto Sans Oriya: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/oriya)
+Outfit: Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
 Red Hat Mono: Copyright 2024 The Red Hat Project Authors (https://github.com/RedHatOfficial/RedHatFont)
 Reddit Mono: Copyright (c) 2020-2023, Reddit, Inc. (https://github.com/reddit/redditsans)
+Scoutie Sans: Copyright 2026 The Scoutie Sans Project Authors (https://github.com/sursly/scoutie)
 Strichpunkt Sans: Copyright 2026 The Strichpunkt Sans Project Authors (https://github.com/strichpunkt-design/Strichpunkt_Sans)
+Zain: Copyright 2024 The Zain Project Authors (https://github.com/googlefonts/zain)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

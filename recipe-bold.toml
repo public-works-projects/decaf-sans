@@ -1,0 +1,791 @@
+# How Decaf Sans Bold is built, on top of the same steps as recipe.toml.
+# tools/build.py explains each step. Units are 1/2048 em. Points are [x, y] on the curve and [x, y, 0] off it.
+
+[font]
+family = "Decaf Sans"
+style = "Bold"
+version = "0.23"
+copyright = "Copyright 2026 Public Works Projects and contributors"
+description = "A user-interface sans assembled from open-licensed fonts, with advance widths compatible with Selawik Bold. Not affiliated with or endorsed by the authors of those fonts or by Microsoft."
+url = "https://github.com/public-works-projects/decaf-sans"
+license = "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org"
+license_url = "https://openfontlicense.org"
+ascent = 2210
+descent = 514
+
+[hinting]
+# Fit heights to whole pixels. tools/hinting.py explains how.
+heights = { base = 0, x = 1024, cap = 1434, asc = 1516, desc = -482 }
+stroke = [60, 290]
+dots = [300, 360]
+dot_heights = [330, 325]
+max_size = 40       # no hinting above this many pixels
+skip = ""
+
+# Rows used at each size, in the same order as in recipe.toml. Measured from Segoe UI Bold.
+[hinting.pixels]
+9 = [5, 7, 7, -2, 1, 1]
+10 = [5, 7, 7, -2, 2, 1]
+11 = [6, 8, 8, -2, 2, 1]
+12 = [6, 9, 9, -3, 2, 2]
+13 = [7, 10, 10, -3, 2, 2]
+14 = [7, 10, 10, -3, 2, 2]
+15 = [8, 11, 11, -3, 2, 2]
+16 = [8, 11, 12, -4, 3, 3]
+17 = [9, 12, 13, -4, 3, 3]
+18 = [9, 13, 14, -4, 3, 3]
+19 = [10, 13, 14, -4, 3, 3]
+20 = [10, 14, 15, -5, 3, 3]
+21 = [11, 15, 16, -5, 3, 3]
+22 = [11, 16, 17, -5, 4, 3]
+23 = [12, 16, 17, -5, 4, 4]
+24 = [12, 17, 18, -6, 4, 4]
+25 = [13, 18, 19, -6, 4, 4]
+26 = [13, 18, 19, -6, 4, 4]
+27 = [14, 19, 20, -6, 4, 4]
+28 = [14, 20, 21, -6, 5, 4]
+29 = [15, 21, 22, -7, 5, 5]
+30 = [15, 21, 23, -7, 5, 5]
+31 = [16, 22, 23, -7, 5, 5]
+32 = [16, 23, 24, -7, 5, 5]
+
+[hinting.nudge]
+"\"" = [[9, 0, 1], [11, 0, 1], [13, 0, 1], [15, 0, 1]]
+"#" = [[9, 0, 1], [9, 3, -1], [10, 3, -1], [11, 3, -1], [12, 0, 1], [12, 1, 1], [13, 0, 1], [13, 1, 1], [14, 1, 1], [15, 0, 1], [18, 0, 1], [18, 1, 1], [20, 1, 1], [22, 0, 1], [22, 1, 1], [24, 2, 1], [24, 3, 1]]
+"$" = [[9, 0, 1], [13, 0, 1], [16, 0, -1], [22, 0, 1]]
+"%" = [[9, 1, -1], [10, 0, -1], [12, 1, -1], [15, 1, -1], [21, 0, -1]]
+"'" = [[9, 0, 1], [11, 0, 1], [13, 0, 1], [15, 0, 1]]
+"(" = [[11, 0, 1], [12, 0, 1], [13, 0, 1], [18, 0, 1], [22, 0, 1]]
+")" = [[11, 0, 1], [12, 0, 1], [13, 0, 1], [18, 0, 1]]
+"+" = [[13, 0, -1], [14, 0, 1], [16, 2, -1], [19, 2, -1], [22, 0, -1], [23, 2, 1]]
+"," = [[11, 0, 1], [12, 0, 1], [13, 0, -1], [14, 0, -1], [19, 0, 1], [20, 0, 1], [21, 0, -1], [22, 0, -1]]
+"/" = [[9, 0, 1], [13, 0, 1], [14, 0, 1], [15, 0, 1], [19, 0, -1], [22, 0, 1]]
+"2" = [[9, 0, 1], [9, 1, 1], [11, 1, 1], [12, 1, 1], [12, 2, -1], [13, 0, 1], [19, 0, -1], [20, 2, -1], [23, 1, -1]]
+"3" = [[16, 1, -1], [16, 2, 1], [17, 1, -1], [17, 2, 1]]
+"4" = [[9, 0, -1], [10, 0, -1]]
+"5" = [[9, 0, -1], [10, 0, -1], [10, 1, -1], [11, 1, -1], [21, 0, -1]]
+"6" = [[9, 0, -1], [10, 0, -1]]
+"9" = [[12, 0, -1]]
+";" = [[9, 0, 1], [11, 0, 1], [12, 1, -1], [13, 1, 1], [15, 0, 1], [15, 1, 1], [19, 0, 1], [20, 1, -1], [21, 1, 1], [22, 0, -1]]
+"<" = [[11, 1, 1], [12, 0, 1], [14, 0, -1], [15, 1, 1], [16, 0, -1], [17, 1, -1], [18, 0, -1], [18, 1, -1], [19, 0, 1], [22, 1, -1], [23, 1, -1]]
+"=" = [[15, 1, 1]]
+">" = [[11, 1, 1], [14, 0, -1], [14, 1, -1], [16, 0, -1], [17, 1, -1], [18, 0, -1], [18, 1, -1], [19, 0, 1], [22, 1, -1], [23, 0, 1]]
+"@" = [[9, 2, -1], [9, 3, -1], [10, 2, -1], [10, 3, -1], [12, 0, 1], [14, 0, 1], [14, 4, 1], [15, 4, 1], [18, 0, 1]]
+"G" = [[11, 0, -1]]
+"Q" = [[13, 0, 1], [14, 0, 1], [15, 0, 1], [21, 0, 1], [22, 0, 1], [23, 0, 1], [24, 0, 1]]
+"S" = [[9, 0, 1], [10, 0, 1]]
+"\\" = [[9, 0, 1], [13, 0, 1], [14, 0, 1], [15, 0, 1], [19, 0, -1], [22, 0, 1]]
+"^" = [[13, 0, 1], [15, 0, 1], [16, 0, -1], [18, 0, 1], [19, 0, -1], [23, 0, -1]]
+"`" = [[10, 0, -1], [18, 0, 1], [21, 0, 1], [22, 0, 1]]
+"a" = [[9, 1, 1], [11, 1, 1], [12, 1, 1], [23, 0, 1], [24, 0, 1]]
+"b" = [[18, 0, -1], [20, 0, -1], [22, 0, -1], [24, 0, -1]]
+"c" = [[9, 0, 1], [11, 0, 1], [11, 1, -1], [12, 0, 1], [12, 1, -1], [16, 0, -1], [16, 1, 1]]
+"d" = [[18, 0, -1], [20, 0, -1], [22, 0, -1], [24, 0, -1]]
+"e" = [[17, 0, 1], [18, 0, 1], [21, 0, 1], [22, 0, 1]]
+"s" = [[9, 0, 1], [11, 0, 1], [12, 1, -1], [18, 0, -1], [18, 1, 1]]
+"t" = [[9, 0, 1], [11, 0, 1], [13, 0, 1], [15, 0, 1], [17, 0, 1], [19, 0, 1], [21, 0, 1], [23, 0, 1]]
+"{" = [[9, 0, 1], [9, 1, 1], [9, 2, 1], [9, 3, 1], [9, 5, 1], [11, 0, 1], [12, 5, 1], [13, 0, 1], [13, 2, 1], [13, 3, 1], [13, 4, 1], [14, 0, 1], [14, 2, 1], [14, 4, 1], [15, 2, 1], [15, 4, 1], [16, 1, -1], [16, 3, -1], [16, 4, 1], [17, 0, 1], [20, 0, 1]]
+"|" = [[11, 0, 1], [15, 0, 1]]
+"}" = [[9, 0, 1], [9, 1, 1], [9, 2, 1], [9, 3, 1], [9, 4, 1], [11, 0, 1], [11, 2, 1], [12, 2, 1], [13, 0, 1], [13, 2, 1], [13, 3, 1], [13, 4, 1], [14, 0, 1], [14, 2, 1], [15, 2, 1], [16, 1, -1], [17, 0, 1], [17, 2, 1], [20, 0, 1]]
+"~" = [[9, 1, -1], [9, 2, -1], [12, 1, -1], [15, 2, 1], [20, 1, -1], [20, 2, -1], [22, 1, -1], [23, 2, 1]]
+
+# The bold needs less slack than the regular. tools/kerning.py explains each one.
+[kerning]
+slack = 30
+reach = 320
+outside = 0.6
+clearance = 90
+capitals = 0.7
+step = 10
+left = ["DOQ"]
+right = ["CGOQ", "cdegoq", "mnpr"]
+adjust = [
+    ["R", "cdegoq", -40], ["P", "acdegoq", -40], ["S", "tvy", -40], ["CG", "CG", -20],
+    ["A", "tvwy", -20], ["K", "y", -40], ["C", "vwy", 30], ["C", "cdegoqt", 20],
+    ["T", "acdegoqs", -20], ["T", "fmnprwxy", -40], ["T", "u", -30], ["V", "acdegoq", -40],
+    ["W", "acdegoq", -20], ["Y", "acdegoq", -10], ["Y", "vwxz", 30],
+]
+
+
+[selawik]
+# Selawik Bold declares an x-height of 1024 but draws 974, like the regular.
+x_height = [974, 1024]
+
+# Weight changes to the letters kept from Selawik Bold. [vertical, horizontal]
+[selawik.tune]
+"B" = [-8, -8]
+"E" = [-8, -6]
+"O" = [-2, -4]
+"P" = [-8, 0]
+"R" = [-8, -8]
+"T" = [-8, -4]
+"W" = [-8, -8]
+"X" = [-4, -16]
+"Y" = [0, 16]
+"^" = [12, 24]
+"e" = [0, 24]
+"f" = [0, 2]
+"v" = [0, -4]
+"w" = [2, 0]
+
+
+# --- From donor fonts ------------------------------------------------------
+
+[glyphs."J"]
+donor = "Be Vietnam Pro"
+box = [33, -24, 762, 1434]
+tune = [-6, 0]
+
+[glyphs."b"]
+donor = "Be Vietnam Pro"
+box = [133, -24, 1198, 1516]
+tune = [6, 20]
+
+[glyphs."1"]
+donor = "Encode Sans"
+wght = 625
+box = [212, 0, 832, 1466]
+tune = [-2, -28]
+merge = true
+
+[glyphs."3"]
+donor = "Encode Sans"
+wght = 725
+box = [117, -24, 1031, 1458]
+tune = [-12, -4]
+merge = true
+
+[glyphs."L"]
+donor = "Encode Sans"
+wght = 800
+box = [164, 0, 1018, 1434]
+tune = [2, 22]
+merge = true
+
+[glyphs."h"]
+donor = "Encode Sans"
+wght = 675
+box = [133, 0, 1116, 1516]
+tune = [6, -8]
+merge = true
+
+[glyphs."!"]
+donor = "Figtree"
+wght = 675
+box = [152, -24, 518, 1434]
+tune = [28, -12]
+merge = true
+
+[glyphs."*"]
+donor = "Figtree"
+wght = 775
+box = [70, 680, 864, 1434]
+tune = [4, 0]
+merge = true
+
+[glyphs."+"]
+donor = "Figtree"
+wght = 600
+box = [238, 100, 1212, 1075]
+tune = [-4, -4]
+merge = true
+
+[glyphs."U"]
+donor = "Figtree"
+wght = 800
+box = [147, -24, 1333, 1434]
+tune = [2, 16]
+merge = true
+
+[glyphs."i"]
+donor = "Figtree"
+wght = 750
+box = [111, 0, 475, 1516]
+tune = [4, 4]
+merge = true
+
+[glyphs."%"]
+donor = "Gothic A1"
+box = [90, -24, 1686, 1458]
+tune = [8, -12]
+
+[glyphs."4"]
+donor = "Gothic A1"
+box = [39, 0, 1124, 1434]
+tune = [-2, -16]
+
+[glyphs."8"]
+donor = "Gothic A1"
+box = [80, -24, 1098, 1458]
+tune = [-8, -4]
+
+[glyphs."@"]
+donor = "Gothic A1"
+box = [135, -188, 1823, 1458]
+tune = [4, 4]
+
+[glyphs."0"]
+donor = "Hind Mysuru"
+box = [69, -24, 1109, 1458]
+tune = [2, 26]
+
+[glyphs."A"]
+donor = "Hind Mysuru"
+box = [10, 0, 1425, 1434]
+tune = [8, -20]
+
+[glyphs."C"]
+donor = "Hind Mysuru"
+box = [74, -24, 1192, 1458]
+tune = [8, 16]
+
+[glyphs."S"]
+donor = "Hind Mysuru"
+box = [92, -24, 1076, 1458]
+tune = [24, 16]
+
+[glyphs."V"]
+donor = "Hind Mysuru"
+box = [10, 0, 1358, 1434]
+tune = [12, 18]
+
+[glyphs."c"]
+donor = "Hind Mysuru"
+box = [72, -24, 909, 1048]
+tune = [-8, 4]
+
+[glyphs."g"]
+donor = "Hind Mysuru"
+box = [72, -482, 1137, 1048]
+tune = [2, 16]
+move = [[174, -101, 168, -154], [328, -226, 330, -244], [548, -226, 500, -244], [688, -226, 680, -244], [174, -400, 168, -420]]
+
+[glyphs."j"]
+donor = "Hind Mysuru"
+box = [-133, -482, 475, 1516]
+tune = [20, -2]
+
+[glyphs."r"]
+donor = "Hind Mysuru"
+box = [133, 0, 801, 1048]
+tune = [4, -8]
+
+[glyphs."s"]
+donor = "Hind Mysuru"
+box = [66, -24, 852, 1048]
+tune = [24, 8]
+
+[glyphs."="]
+donor = "Mulish"
+wght = 725
+box = [238, 266, 1212, 905]
+tune = [0, -2]
+merge = true
+
+[glyphs."K"]
+donor = "Mulish"
+wght = 950
+box = [164, 0, 1356, 1434]
+tune = [8, -4]
+merge = true
+
+[glyphs."d"]
+donor = "Mulish"
+wght = 850
+box = [72, -24, 1135, 1516]
+tune = [2, 8]
+merge = true
+
+[glyphs."o"]
+donor = "Mulish"
+wght = 825
+box = [72, -24, 1180, 1048]
+tune = [6, 0]
+merge = true
+
+[glyphs."p"]
+donor = "Mulish"
+from = "d"
+flip = [true, true]
+wght = 875
+box = [133, -471, 1198, 1048]
+tune = [8, 12]
+merge = true
+
+[glyphs."q"]
+donor = "Mulish"
+from = "d"
+flip = [false, true]
+wght = 825
+box = [72, -471, 1135, 1048]
+tune = [-4, 0]
+merge = true
+
+[glyphs."t"]
+donor = "Mulish"
+wght = 825
+box = [41, -24, 752, 1335]
+tune = [-16, 8]
+merge = true
+
+[glyphs."$"]
+donor = "Noto Sans Display"
+wght = 625
+box = [123, -209, 1083, 1620]
+merge = true
+
+[glyphs."("]
+donor = "Noto Sans Display"
+wght = 575
+box = [158, -326, 739, 1434]
+tune = [2, 4]
+merge = true
+
+[glyphs.")"]
+donor = "Noto Sans Display"
+wght = 550
+box = [18, -326, 600, 1434]
+tune = [0, 12]
+merge = true
+
+[glyphs.","]
+donor = "Noto Sans Display"
+wght = 725
+box = [39, -254, 432, 252]
+tune = [8, 16]
+merge = true
+
+[glyphs."5"]
+donor = "Noto Sans Display"
+wght = 700
+box = [142, -24, 1043, 1434]
+move = [[954, 1434, 972, 1434], [954, 1176, 972, 1176]]
+splice = { contour = 0, after = [480, 669], before = [217, 1434], points = [[320, 669, 0], [164, 641]] }
+merge = true
+
+[glyphs."<"]
+donor = "Noto Sans Display"
+wght = 650
+box = [258, 63, 1192, 1098]
+tune = [24, -8]
+merge = true
+
+[glyphs.">"]
+donor = "Noto Sans Display"
+wght = 650
+box = [258, 76, 1192, 1108]
+tune = [24, -8]
+merge = true
+
+[glyphs."D"]
+donor = "Noto Sans Display"
+wght = 625
+box = [164, 0, 1436, 1434]
+tune = [0, -26]
+merge = true
+
+[glyphs."F"]
+donor = "Noto Sans Display"
+wght = 700
+box = [164, 0, 993, 1434]
+tune = [12, -8]
+merge = true
+
+[glyphs."G"]
+donor = "Noto Sans Display"
+wght = 675
+box = [74, -24, 1341, 1458]
+tune = [8, -18]
+splice = { contour = 0, after = [863, 1458], before = [862, 1184], points = [[1110, 1458, 0], [1278, 1392], [1278, 1100], [1095, 1184, 0]] }
+merge = true
+
+[glyphs."x"]
+donor = "Noto Sans Display"
+wght = 725
+box = [8, 0, 1122, 1024]
+tune = [4, 16]
+merge = true
+
+[glyphs."6"]
+donor = "Noto Sans Oriya"
+wght = 725
+box = [100, -24, 1110, 1458]
+tune = [4, 12]
+merge = true
+
+[glyphs."9"]
+donor = "Noto Sans Oriya"
+from = "6"
+flip = [true, true]
+wght = 700
+box = [78, -24, 1087, 1458]
+tune = [0, 4]
+merge = true
+
+[glyphs."a"]
+donor = "Noto Sans Oriya"
+wght = 775
+box = [57, -24, 985, 1048]
+tune = [12, 4]
+splice = [
+    { contour = 0, after = [534, 824], before = [589, 1048], points = [[330, 824, 0], [158, 726], [158, 964], [330, 1048, 0]] },
+    { contour = 0, after = [985, 680], before = [362, -24], points = [[985, 0], [689, 0], [689, 140], [580, -24, 0]] },
+]
+merge = true
+
+[glyphs."."]
+donor = "Outfit"
+wght = 675
+box = [92, -24, 463, 305]
+tune = [2, 0]
+merge = true
+
+[glyphs."Z"]
+donor = "Outfit"
+wght = 625
+box = [41, 0, 1196, 1434]
+tune = [-8, -6]
+merge = true
+
+[glyphs."k"]
+donor = "Outfit"
+wght = 700
+box = [133, 0, 1159, 1516]
+tune = [0, -12]
+merge = true
+
+[glyphs."z"]
+donor = "Outfit"
+wght = 575
+box = [25, 0, 944, 1024]
+tune = [0, 2]
+merge = true
+
+[glyphs."/"]
+donor = "Scoutie Sans"
+wght = 675
+box = [-49, -238, 932, 1434]
+tune = [-4, 4]
+merge = true
+
+[glyphs."7"]
+donor = "Scoutie Sans"
+wght = 725
+box = [96, 0, 1094, 1434]
+tune = [28, -4]
+merge = true
+
+[glyphs."N"]
+donor = "Scoutie Sans"
+wght = 675
+box = [164, 0, 1454, 1434]
+tune = [4, 16]
+merge = true
+
+[glyphs."`"]
+donor = "Scoutie Sans"
+wght = 550
+box = [55, 1186, 596, 1509]
+tune = [-4, 4]
+merge = true
+
+[glyphs."y"]
+donor = "Scoutie Sans"
+wght = 675
+box = [-4, -482, 1108, 1024]
+tune = [-6, -4]
+move = [[9, 1024, -4, 1024]]
+splice = { contour = 0, after = [241, -482], before = [234, -232], points = [[125, -482, 0], [52, -456], [52, -202], [116, -232, 0]] }
+merge = true
+
+[glyphs."\""]
+donor = "Strichpunkt Sans"
+wght = 575
+box = [191, 1008, 819, 1458]
+merge = true
+
+[glyphs."'"]
+donor = "Strichpunkt Sans"
+wght = 525
+box = [175, 1010, 415, 1458]
+merge = true
+
+[glyphs."-"]
+donor = "Strichpunkt Sans"
+wght = 575
+box = [143, 436, 690, 657]
+merge = true
+
+[glyphs."H"]
+donor = "Strichpunkt Sans"
+wght = 700
+box = [164, 0, 1405, 1434]
+tune = [4, -8]
+merge = true
+
+[glyphs."I"]
+donor = "Strichpunkt Sans"
+wght = 725
+box = [164, 0, 487, 1434]
+merge = true
+
+[glyphs."m"]
+donor = "Strichpunkt Sans"
+wght = 675
+box = [133, 0, 1759, 1048]
+tune = [-6, -4]
+merge = true
+
+[glyphs."n"]
+donor = "Strichpunkt Sans"
+wght = 675
+box = [133, 0, 1122, 1048]
+tune = [-2, -8]
+merge = true
+
+[glyphs."u"]
+donor = "Strichpunkt Sans"
+wght = 650
+box = [117, -24, 1106, 1024]
+tune = [-6, -8]
+merge = true
+
+[glyphs."2"]
+donor = "Zain"
+box = [83, 0, 1039, 1458]
+tune = [8, -8]
+splice = [
+    { contour = 0, after = [563, 1458], before = [542, 1206], points = [[340, 1458, 0], [152, 1342], [152, 1072], [325, 1206, 0]] },
+    { contour = 0, after = [197, 444], before = [438, 260], points = [[83, 271, 0], [83, 64], [83, 0], [1039, 0], [1039, 260]] },
+]
+
+[glyphs."&"]
+donor = "Decaf Sans"
+box = [75, -24, 1707, 1458]
+tune = [-40, -60]
+
+[glyphs."?"]
+donor = "Decaf Sans"
+box = [62, -24, 857, 1458]
+tune = [-70, -70]
+
+[glyphs."#"]
+donor = "Selawik"
+box = [37, 115, 1176, 1425]
+tune = [12, 10]
+
+[glyphs."_"]
+donor = "Selawik"
+box = [0, -297, 850, -178]
+
+[glyphs."~"]
+donor = "Selawik"
+box = [195, 399, 1255, 772]
+tune = [22, 28]
+
+
+# --- Selawik letters, reshaped ----------------------------------------------
+
+[glyphs."e"]
+move = [
+    [1030, 430, 1050, 425], [752, 594, 756, 604], [375, 589, 378, 604],
+    [694, 202, 725, 202], [844, 236, 875, 228], [922, 270, 963, 280], [965, 48, 963, 52],
+]
+
+# --- Put together from other glyphs ----------------------------------------
+# Positions were measured from Segoe UI. No outline data was copied.
+
+[glyphs."Q"]
+copy = "O"
+add = [
+    [
+        [830, 130], [1190, 130], [1655, -250], [1220, -250],
+    ],
+]
+
+[glyphs."Ç"]
+parts = [["C", 0, 0], ["\u0327", 1000, 0]]
+merge = true
+
+[glyphs."ç"]
+parts = [["c", 0, 0], ["\u0327", 799, 0]]
+merge = true
+
+[glyphs."Ş"]
+parts = [["S", 0, 0], ["\u0327", 837, 0]]
+merge = true
+
+[glyphs."ş"]
+parts = [["s", 0, 0], ["\u0327", 668, 0]]
+merge = true
+
+[glyphs."Ţ"]
+parts = [["T", 0, 0], ["\u0327", 866, 0]]
+merge = true
+
+[glyphs."ţ"]
+parts = [["t", 0, 0], ["\u0327", 656, 0]]
+merge = true
+
+[glyphs."Ą"]
+parts = [["A", 0, 0], ["\u0328", 1327, 0]]
+merge = true
+
+[glyphs."ą"]
+parts = [["a", 0, 0], ["\u0328", 940, 0]]
+merge = true
+
+[glyphs."ę"]
+parts = [["e", 0, 0], ["\u0328", 914, 0]]
+merge = true
+
+[glyphs."Ę"]
+parts = [["E", 0, 0], ["\u0328", 1026, 0]]
+merge = true
+
+[glyphs."Į"]
+parts = [["I", 0, 0], ["\u0328", 574, 0]]
+merge = true
+
+[glyphs."Ų"]
+parts = [["U", 0, 0], ["\u0328", 1009, 0]]
+merge = true
+
+[glyphs."ų"]
+parts = [["u", 0, 0], ["\u0328", 1046, 0]]
+merge = true
+
+[glyphs."đ"]
+copy = "d"
+add = [
+    [
+        [489, 1376], [1278, 1376], [1278, 1171], [489, 1171],
+    ],
+]
+
+[glyphs."ħ"]
+copy = "h"
+add = [
+    [
+        [-10, 1338], [778, 1338], [778, 1179], [-10, 1179],
+    ],
+]
+shift = [37, 0]
+
+[glyphs."ŧ"]
+copy = "t"
+add = [
+    [
+        [61, 647], [741, 647], [741, 442], [61, 442],
+    ],
+]
+
+[glyphs."ø"]
+copy = "o"
+add = [
+    [
+        [55, 20], [1040, 1116], [1200, 1000], [215, -92],
+    ],
+]
+
+[glyphs."\\"]
+draw = [
+    [
+        [0, 1434], [280, 1434], [961, -238], [680, -238],
+    ],
+]
+
+[glyphs.":"]
+parts = [[".", 0, 0], [".", 0, 731]]
+
+[glyphs.";"]
+parts = [[",", 0, 0], [".", 4, 731]]
+
+[glyphs."–"]
+shift = [0, 29]
+
+[glyphs."—"]
+shift = [0, 29]
+
+
+# --- Sources ---------------------------------------------------------------
+# Pinned by URL and hash. tools/fetch.py refuses anything else.
+
+[sources."Selawik"]
+file = "selawkb.ttf"
+url = "https://github.com/microsoft/Selawik/releases/download/1.01/Selawik_Release.zip"
+member = "selawkb.ttf"
+sha256 = "f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904"
+copyright = "© 2015 Microsoft Corporation (www.microsoft.com), with Reserved Font Name Selawik. Selawik is a trademark of Microsoft Corporation in the United States and/or other countries."
+
+[sources."Be Vietnam Pro"]
+file = "BeVietnamPro-ExtraBold.ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/bevietnampro/BeVietnamPro-ExtraBold.ttf"
+sha256 = "44dbfa01553d227bec76ba6446c5618870a76a4a3297f41630dde859d0650d02"
+copyright = "Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro)"
+
+[sources."Encode Sans"]
+file = "EncodeSans[wdth,wght].ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/encodesans/EncodeSans%5Bwdth%2Cwght%5D.ttf"
+sha256 = "7735320abb63a1022d086c938872dae32754db733ecd4dcd402f2a445cbeb43f"
+copyright = "Copyright 2020 The Encode Project Authors (https://github.com/thundernixon/Encode-Sans), with Reserved Font Name 'Encode Sans'."
+
+[sources."Figtree"]
+file = "Figtree[wght].ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/figtree/Figtree%5Bwght%5D.ttf"
+sha256 = "26ad3db9b31ff7dde67a91ff515d022d2f495cd506590699cf264f0bfe6fb714"
+copyright = "Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)"
+
+[sources."Gothic A1"]
+file = "GothicA1-ExtraBold.ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/gothica1/GothicA1-ExtraBold.ttf"
+sha256 = "37a65353a646fea5a1ac90585d1bb8f9b997ecae0b79c4f1f187566f910e3f9d"
+copyright = "(C) Copyright HanYang I&C Co.,Ltd. All rights reserved."
+
+[sources."Hind Mysuru"]
+file = "HindMysuru-Bold.ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/hindmysuru/HindMysuru-Bold.ttf"
+sha256 = "37e0493369db44f74d42ef36c2dda9a1977f9a724e5ac51a2ca7edd38189aa28"
+copyright = "Copyright (c) 2015 Indian Type Foundry (info@indiantypefoundry.com)"
+
+[sources."Mulish"]
+file = "Mulish[wght].ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/mulish/Mulish%5Bwght%5D.ttf"
+sha256 = "00f1105796291a2fdda117a0fc7f25d8e68f8010cdbb34a411f60b3bd57717ac"
+copyright = "Copyright 2016 The Mulish Project Authors (https://github.com/googlefonts/mulish)"
+
+[sources."Noto Sans Display"]
+file = "NotoSansDisplay[wdth,wght].ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/notosansdisplay/NotoSansDisplay%5Bwdth%2Cwght%5D.ttf"
+sha256 = "deaa68141fa5ad21bd17d7c11fa79183ceda19b32e40ff5c33874d42f3636dde"
+copyright = "Copyright 2015 Google Inc. All Rights Reserved."
+
+[sources."Noto Sans Oriya"]
+file = "NotoSansOriya[wdth,wght].ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/notosansoriya/NotoSansOriya%5Bwdth%2Cwght%5D.ttf"
+sha256 = "910342275d619081b896b4ed25fd9ad6ff320c25591b810de1fcc4beb153ba82"
+copyright = "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/oriya)"
+
+[sources."Outfit"]
+file = "Outfit[wght].ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/outfit/Outfit%5Bwght%5D.ttf"
+sha256 = "fc7287273e66929776e2ba54f144fe699080bec29f61bf649d70d871468aeade"
+copyright = "Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)"
+
+[sources."Scoutie Sans"]
+file = "ScoutieSans[wght].ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/scoutiesans/ScoutieSans%5Bwght%5D.ttf"
+sha256 = "7d361665475f209c26b4331f5b40da2a9d26c69c5af0577209a8fffdb9b87426"
+copyright = "Copyright 2026 The Scoutie Sans Project Authors (https://github.com/sursly/scoutie)"
+
+[sources."Strichpunkt Sans"]
+file = "StrichpunktSans[wdth,wght].ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/strichpunktsans/StrichpunktSans%5Bwdth%2Cwght%5D.ttf"
+sha256 = "fe0d16855fd52eb54300f69ebcbfd0bd0323faf0abd8e112d7e42cee2d2804ea"
+copyright = "Copyright 2026 The Strichpunkt Sans Project Authors (https://github.com/strichpunkt-design/Strichpunkt_Sans)"
+
+[sources."Zain"]
+file = "Zain-ExtraBold.ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/zain/Zain-ExtraBold.ttf"
+sha256 = "1f28878c4fd73456c1b2fc0fe334767f397c51cd227376b30dc9412732e74abf"
+copyright = "Copyright 2024 The Zain Project Authors (https://github.com/googlefonts/zain)"

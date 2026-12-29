@@ -2,7 +2,7 @@
 """Check small sizes in FreeType's full hinting mode, using the copy in Pillow.
 
 Widths: only rounded to whole pixels, never widened by the autohinter.
-Heights: letters fill exactly the pixel rows listed in recipe.toml.
+Heights: letters fill exactly the pixel rows listed in the recipe.
 Bars: straight horizontal strokes are drawn at full strength, not smeared over two rows."""
 import pathlib, sys, tomllib
 import numpy as np
@@ -10,10 +10,8 @@ from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont, features
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-FONT = ROOT / "fonts" / "DecafSans-Regular.ttf"
-rows = tomllib.loads((ROOT / "recipe.toml").read_text(encoding="utf-8"))["hinting"]["pixels"]
-tt = TTFont(FONT)
-upem, wrong = tt["head"].unitsPerEm, []
+STYLES = {"Regular": "recipe.toml", "Bold": "recipe-bold.toml"}
+wrong = []
 
 
 def solid_rows(font, char):
@@ -33,22 +31,27 @@ def full_rows(font, char):
 
 BARS = {"4": 1, "=": 2, "#": 2, "+": 1, "e": 1, "E": 3, "F": 2, "H": 1, "T": 1, "Z": 2}
 
-for size in range(10, 17):
-    font = ImageFont.truetype(str(FONT), size, layout_engine=ImageFont.Layout.BASIC)
-    for code in range(33, 127):
-        exact = tt["hmtx"][tt.getBestCmap()[code]][0] * size / upem
-        if abs(font.getlength(chr(code)) - exact) > .51:
-            wrong.append(f"width of {chr(code)} at {size}px: {font.getlength(chr(code)):g}, expected about {exact:.1f}")
-    x, cap, asc, desc, dot, _ = rows[str(size)]
-    for chars, expected in (("acemnorsuvwxz", (x, 0)), ("ABCDEFGHIKLMNOPRSTUVWXYZ023456789", (cap, 0)),
-                            ("bdhkl", (asc, 0)), ("pq", (x, desc)), (".", (dot, 0))):
-        for char in chars:
-            got = solid_rows(font, char)
-            if got != expected:
-                wrong.append(f"rows of {char} at {size}px: {got}, expected {expected}")
-    for char, expected in BARS.items():
-        if full_rows(font, char) < expected:
-            wrong.append(f"bars of {char} at {size}px: {full_rows(font, char)} at full strength, expected {expected}")
+for style, recipe in STYLES.items():
+    path = ROOT / "fonts" / f"DecafSans-{style}.ttf"
+    rows = tomllib.loads((ROOT / recipe).read_text(encoding="utf-8"))["hinting"]["pixels"]
+    tt = TTFont(path)
+    upem = tt["head"].unitsPerEm
+    for size in range(10, 17):
+        font = ImageFont.truetype(str(path), size, layout_engine=ImageFont.Layout.BASIC)
+        for code in range(33, 127):
+            exact = tt["hmtx"][tt.getBestCmap()[code]][0] * size / upem
+            if abs(font.getlength(chr(code)) - exact) > .51:
+                wrong.append(f"width of {chr(code)} at {size}px in {style}: {font.getlength(chr(code)):g}, expected about {exact:.1f}")
+        x, cap, asc, desc, dot, _ = rows[str(size)]
+        for chars, expected in (("acemnorsuvwxz", (x, 0)), ("ABCDEFGHIKLMNOPRSTUVWXYZ023456789", (cap, 0)),
+                                ("bdhkl", (asc, 0)), ("pq", (x, desc)), (".", (dot, 0))):
+            for char in chars:
+                got = solid_rows(font, char)
+                if got != expected:
+                    wrong.append(f"rows of {char} at {size}px in {style}: {got}, expected {expected}")
+        for char, expected in BARS.items():
+            if full_rows(font, char) < expected:
+                wrong.append(f"bars of {char} at {size}px in {style}: {full_rows(font, char)} at full strength, expected {expected}")
 if wrong:
     sys.exit("\n".join(wrong))
 print(f"ok: widths, heights and bars are right at 10-16px (FreeType {features.version('freetype2')})")
