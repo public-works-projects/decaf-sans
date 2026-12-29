@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+
+# Never commit the reference fonts
+*[sS][eE][gG][oO][eE]*
+*[sS][eE][gG][uU][iI]*

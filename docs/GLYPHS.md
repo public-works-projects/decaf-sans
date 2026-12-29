@@ -1,0 +1,30 @@
+# Where the glyphs came from
+
+Anything not listed is from Selawik, with weight adjusted on many letters and the lowercase raised to its declared height.
+
+| Source | Glyphs | Notes |
+|---|---|---|
+| Actor | `e` `o` | Tail of `e` recut |
+| Asap Sharp | `4` | |
+| Figtree | `A` | |
+| Gantari | `n` `r` `*` | |
+| Gothic A1 | `@` | |
+| Hind Mysuru | `C` `c` `g` `m` `s` | |
+| Libre Franklin | `7` | |
+| Mooli | `&` | Right arm and foot redrawn |
+| Mulish | `b` `d` `u` | |
+| Nata Sans | `J` | |
+| Noto Sans Display | `a` `3` `6` `9` | `a` and `3` recut |
+| Noto Sans Hebrew | `y` | |
+| Red Hat Mono | `K` `,` `;` | The comma is also the tail of `;` |
+| Reddit Mono | `h` `k` | |
+| Strichpunkt Sans | `%` | |
+
+## Redrawn or reshaped
+
+Drawn or edited by hand at positions measured from Segoe UI:
+
+- **Redrawn:** `1` `2` `j` `?` `(` `)` `/` `\` `_` `` ` ``
+- **Partly redrawn:** `Q` (this font's `O` with a new tail), `R` (leg), `&` (arm and foot)
+- **Reshaped:** `a` `e` `f` `t` `G` `3` `!` `"` `'`
+- **Moved or resized:** `-` `–` `—` `~`, and the dots of `i` `j` `:` `;`
