@@ -2,6 +2,10 @@
 
 Versions before 0.12 were not published.
 
+## Unreleased
+- The font is now built from Selawik and its donor fonts using `recipe.toml`. This replaces the text dump of the finished font. Every outline and advance width is unchanged from 0.12.
+- Corrected the side-bearing metadata of ten glyphs (`¿ à á â ã ä å ñ ý ÿ`).
+
 ## 0.12
 - Restored the `$` from 0.10. The 0.11 version scored closer to Segoe UI and looked worse.
 - Rewrote the font's credits and license metadata.

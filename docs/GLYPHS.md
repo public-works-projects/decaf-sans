@@ -1,5 +1,7 @@
 # Where the glyphs came from
 
+A summary. [recipe.toml](../recipe.toml) has the exact steps.
+
 Anything not listed is from Selawik, with weight adjusted on many letters and the lowercase raised to its declared height.
 
 | Source | Glyphs | Notes |

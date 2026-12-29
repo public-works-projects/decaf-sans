@@ -1,3 +1,5 @@
-fonttools
+fonttools==4.67.0
+skia-pathops==0.9.2
+brotli==1.2.1
 numpy
 pillow

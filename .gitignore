@@ -1,3 +1,6 @@
+# Downloaded by tools/fetch.py
+sources/cache/
+
 __pycache__/
 *.pyc
 

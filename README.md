@@ -48,14 +48,15 @@ body { font-family: "Segoe UI", "Decaf Sans", sans-serif; }
 
 ## Build
 
-`sources/DecafSans-Regular.ttx` is the source. It is a lossless text form of the font, so changes show up in diffs.
+The font is built from Selawik and its fifteen donor fonts by following [recipe.toml](recipe.toml), which records every scale, weight change, moved point and drawn shape. Python 3.11 or later:
 
 ```sh
 pip install -r requirements.txt
-python tools/build.py
+python tools/fetch.py    # download the source fonts, pinned by hash
+python tools/build.py    # write fonts/DecafSans-Regular.ttf
 ```
 
-The original assembly from the sixteen source fonts was done in a series of one-off steps that aren't included. [docs/GLYPHS.md](docs/GLYPHS.md) records where each glyph came from.
+Segoe UI is not needed. `python tools/build.py --check` confirms that the committed font matches the recipe. Edit the recipe, not the font.
 
 To compare with a font you already have:
 
@@ -67,7 +68,7 @@ Don't commit proprietary fonts to this repository.
 
 ## How close is it, and how was it made?
 
-No outline data from Segoe UI is included. Donor glyphs were scaled to proportions measured from Segoe UI, and their weight was tuned against it. Some simple shapes were redrawn by hand at positions measured from it, among them `1`, `2`, `j`, `?`, the tail of `Q`, the leg of `R` and much of the punctuation. A few of those come out nearly identical. They are listed in [docs/GLYPHS.md](docs/GLYPHS.md).
+No outline data from Segoe UI is included. Donor glyphs were scaled to proportions measured from Segoe UI, and their weight was tuned against it. Some simple shapes were redrawn by hand at positions measured from it, among them `1`, `2`, `j`, `?`, the tail of `Q`, the leg of `R` and much of the punctuation. A few of those come out nearly identical. [docs/GLYPHS.md](docs/GLYPHS.md) lists them, and the recipe has the exact numbers.
 
 ## License
 

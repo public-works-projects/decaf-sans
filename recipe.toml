@@ -1,0 +1,522 @@
+# How Decaf Sans is built. tools/build.py explains each step.
+# Units are 1/2048 em. Points are [x, y] on the curve and [x, y, 0] off it.
+
+[font]
+family = "Decaf Sans"
+version = "0.12"
+copyright = "Copyright 2026 Public Works Projects and contributors"
+description = "A user-interface sans assembled from sixteen open-licensed fonts, with advance widths compatible with Selawik. Not affiliated with or endorsed by the authors of those fonts or by Microsoft."
+url = "https://github.com/public-works-projects/decaf-sans"
+license = "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org"
+license_url = "https://openfontlicense.org"
+ascent = 2210
+descent = 514
+
+[selawik]
+# Selawik declares an x-height of 1024 but draws 974. Stretch it to match.
+x_height = [974, 1024]
+
+# Weight changes to the letters kept from Selawik, and to accented letters it
+# draws separately (so "A" here is for the likes of À). [vertical, horizontal]
+[selawik.tune]
+"0" = [6, 2]
+"5" = [0, 14]
+"8" = [3, 2]
+"A" = [0, 4]
+"B" = [0, 2]
+"C" = [0, 12]
+"D" = [0, -2]
+"E" = [0, -4]
+"F" = [0, -4]
+"G" = [6, -4]
+"H" = [0, -4]
+"I" = [0, -4]
+"L" = [0, -4]
+"M" = [0, -4]
+"N" = [0, 10]
+"O" = [6, 4]
+"P" = [0, -2]
+"S" = [-3, 6]
+"T" = [0, -2]
+"U" = [0, -2]
+"V" = [0, -2]
+"W" = [0, -2]
+"X" = [0, -4]
+"Y" = [0, 10]
+"Z" = [0, 2]
+"c" = [6, 16]
+"f" = [0, 10]
+"p" = [0, 18]
+"q" = [0, 12]
+"t" = [0, 8]
+"v" = [0, 12]
+"w" = [0, 2]
+"x" = [0, 18]
+"z" = [0, 8]
+
+
+# --- Donor glyphs ----------------------------------------------------------
+# Scaled to fit the box, then tuned and adjusted.
+
+[glyphs."e"]
+donor = "Actor"
+box = [96, -23, 987, 1051]
+tune = [6, -2]
+move = [
+    [935, 27, 917, 50], [890, 14, 868, 26], [786, -7, 772, -14], [956, 473, 987, 473],
+    [796, 137, 790, 140], [877, 156, 872, 180], [902, 165, 917, 208],
+]
+
+[glyphs."o"]
+donor = "Actor"
+box = [95, -25, 1102, 1046]
+tune = [6, -2]
+
+[glyphs."4"]
+donor = "Asap Sharp"
+box = [14, 0, 1034, 1434]
+tune = [6, 3]
+
+[glyphs."A"]
+donor = "Figtree"
+box = [22, 0, 1298, 1434]
+tune = [-3, 6]
+
+[glyphs."n"]
+donor = "Gantari"
+box = [166, 0, 1016, 1048]
+tune = [3, 9]
+
+[glyphs."r"]
+donor = "Gantari"
+box = [166, 0, 700, 1042]
+tune = [0, 14]
+
+[glyphs."*"]
+donor = "Gantari"
+box = [76, 729, 780, 1434]
+tune = [0, -6]
+
+[glyphs."@"]
+donor = "Gothic A1"
+box = [172, -188, 1788, 1454]
+tune = [-3, 0]
+
+[glyphs."C"]
+donor = "Hind Mysuru"
+box = [94, -24, 1164, 1458]
+tune = [3, 6]
+
+[glyphs."c"]
+donor = "Hind Mysuru"
+box = [96, -24, 866, 1048]
+tune = [3, 0]
+
+[glyphs."g"]
+donor = "Hind Mysuru"
+box = [96, -482, 1040, 1048]
+tune = [6, 6]
+
+[glyphs."m"]
+donor = "Hind Mysuru"
+box = [166, 0, 1620, 1048]
+tune = [3, 9]
+
+[glyphs."s"]
+donor = "Hind Mysuru"
+box = [104, -24, 783, 1048]
+tune = [3, 0]
+
+[glyphs."7"]
+donor = "Libre Franklin"
+box = [98, 0, 1010, 1434]
+tune = [0, 3]
+
+[glyphs."&"]
+donor = "Mooli"
+box = [119, -23, 1598, 1458]
+[glyphs."&".splice]
+# right arm and foot redrawn
+contour = 0
+after = [1132, 397]
+before = [1153, 187]
+points = [
+        [1298, 660, 0], [1298, 965], [1298, 1045, 0], [1282, 1120], [1442, 1120], [1452, 1050, 0],
+        [1452, 965], [1445, 590, 0], [1246, 284], [1370, 125, 0], [1480, 125], [1545, 125, 0],
+        [1598, 160], [1598, 5], [1545, -20, 0], [1455, -20], [1290, -20, 0],
+]
+
+[glyphs."b"]
+donor = "Mulish"
+box = [166, -24, 1108, 1516]
+tune = [0, -3]
+
+[glyphs."d"]
+donor = "Mulish"
+box = [96, -24, 1040, 1516]
+tune = [0, -3]
+
+[glyphs."u"]
+donor = "Mulish"
+box = [144, -24, 994, 1024]
+tune = [0, 3]
+
+[glyphs."J"]
+donor = "Nata Sans"
+box = [20, -24, 555, 1434]
+
+[glyphs."3"]
+donor = "Noto Sans Display"
+box = [123, -25, 953, 1458]
+tune = [3, 9]
+move = [
+    [914, 1105, 898, 1105], [914, 1010, 898, 1010], [432, 672, 266, 672], [317, 672, 266, 672],
+    [317, 808, 266, 808], [434, 808, 266, 808], [752, 1007, 728, 1007], [752, 1093, 728, 1093],
+    [752, 1205, 728, 1205], [628, 1324, 607, 1324], [523, 1324, 492, 1324], [455, 1324, 420, 1324],
+    [345, 1293, 360, 1316], [252, 1237, 262, 1270], [209, 1202, 178, 1218], [134, 1313, 178, 1372],
+    [174, 1350, 215, 1398], [292, 1419, 305, 1432], [438, 1458, 420, 1458], [523, 1458, 502, 1458],
+    [720, 1458, 695, 1458], [914, 1258, 898, 1258],
+]
+
+[glyphs."6"]
+donor = "Noto Sans Display"
+box = [111, -25, 1022, 1458]
+tune = [6, 3]
+
+[glyphs."9"]
+donor = "Noto Sans Display"
+box = [94, -25, 1004, 1458]
+tune = [6, 0]
+
+[glyphs."a"]
+donor = "Noto Sans Display"
+box = [90, -24, 899, 1048]
+tune = [0, -2]
+move = [
+    [899, -5, 899, 0], [775, -5, 735, 0], [742, 141, 735, 165], [733, 141, 731, 165],
+    [691, 87, 682, 92], [314, 860, 305, 868], [251, 829, 190, 795], [197, 958, 190, 963],
+    [265, 996, 262, 998],
+]
+
+[glyphs."y"]
+donor = "Noto Sans Hebrew"
+box = [14, -482, 981, 1024]
+tune = [3, -3]
+
+[glyphs."K"]
+donor = "Red Hat Mono"
+box = [188, 0, 1179, 1484]
+tune = [0, 8]
+
+[glyphs.","]
+donor = "Red Hat Mono"
+box = [39, -264, 336, 228]
+move = [
+    [336, 228, 318, 228], [153, -264, 150, -264],
+]
+
+[glyphs."h"]
+donor = "Reddit Mono"
+box = [166, 0, 1016, 1516]
+tune = [6, 9]
+
+[glyphs."k"]
+donor = "Reddit Mono"
+box = [166, -2, 992, 1516]
+tune = [0, 16]
+
+[glyphs."%"]
+donor = "Strichpunkt Sans"
+box = [80, -22, 1600, 1456]
+tune = [6, 3]
+
+
+# --- Selawik, adjusted -----------------------------------------------------
+
+[glyphs."G"]
+move = [
+    [1142, 1432, 1140, 1436], [1235, 1413, 1230, 1400], [1176, 1259, 1230, 1228], [1108, 1271, 1130, 1272],
+    [1102, 202, 1095, 198], [1102, 583, 1095, 586], [735, 583, 768, 586], [735, 742, 768, 742],
+]
+
+[glyphs."f"]
+move = [
+    [393, 1018, 393, 1024], [633, 1019, 645, 1024], [633, 886, 645, 884], [393, 886, 393, 884],
+    [393, 2, 393, 0], [228, 2, 228, 0], [228, 886, 228, 884], [52, 886, 52, 884],
+    [52, 1017, 52, 1024], [228, 1018, 228, 1024], [645, 1524, 640, 1521], [684, 1519, 671, 1512],
+    [653, 1392, 671, 1374], [614, 1395, 628, 1390],
+]
+
+[glyphs."t"]
+move = [
+    [373, 882, 373, 884], [640, 122, 640, 134], [640, -18, 640, -2], [575, -24, 588, -24],
+    [219, 882, 219, 884], [43, 882, 43, 884], [43, 1019, 43, 1024], [219, 1019, 219, 1024],
+    [219, 1341, 219, 1282], [373, 1341, 373, 1328], [373, 1019, 373, 1024], [641, 1019, 641, 1024],
+    [641, 882, 641, 884],
+]
+
+[glyphs."!"]
+move = [
+    [356, 344, 356, 410], [221, 344, 221, 410],
+]
+
+[glyphs."\""]
+move = [
+    [163, 1469, 163, 1434], [308, 1469, 308, 1434], [308, 1000, 308, 987], [163, 1000, 163, 987],
+    [495, 1469, 495, 1434], [640, 1469, 640, 1434], [640, 1000, 640, 987], [495, 1000, 495, 987],
+]
+
+[glyphs."'"]
+move = [
+    [163, 1469, 163, 1434], [308, 1469, 308, 1434], [308, 1000, 308, 987], [163, 1000, 163, 987],
+]
+
+[glyphs."-"]
+shift = [0, 50]
+
+[glyphs."~"]
+shift = [0, 50]
+
+[glyphs."–"]
+shift = [0, 50]
+
+[glyphs."—"]
+shift = [0, 50]
+
+
+# --- Drawn for this font ---------------------------------------------------
+# Positions were measured from Segoe UI. No outline data was copied.
+
+[glyphs."1"]
+draw = [
+    [
+        [560, 1246], [420, 1130, 0], [228, 1078], [228, 1236], [480, 1318, 0], [657, 1466],
+        [724, 1466], [724, 0], [560, 0],
+    ],
+]
+
+[glyphs."2"]
+draw = [
+    [
+        [110, 44], [110, 207, 0], [212, 420, 0], [395, 562, 0], [528, 655], [630, 733, 0],
+        [712, 835, 0], [772, 970, 0], [772, 1070], [772, 1322, 0], [469, 1322], [350, 1324, 0],
+        [165, 1154], [165, 1322], [305, 1460, 0], [500, 1460], [685, 1460, 0], [938, 1289, 0],
+        [938, 1082], [938, 946, 0], [848, 758, 0], [709, 631, 0], [610, 550], [530, 493, 0],
+        [372, 385, 0], [280, 262, 0], [280, 142], [993, 142], [993, 0], [110, 0],
+    ],
+]
+
+[glyphs."R"]
+draw = [
+    [
+        [1015, 0], [725, 485], [650, 610, 0], [540, 610], [358, 610], [358, 0],
+        [190, 0], [190, 1434], [583, 1434], [729, 1434, 0], [939, 1345, 0], [1050, 1171, 0],
+        [1050, 1045], [1050, 897, 0], [880, 692, 0], [759, 650], [825, 628, 0], [880, 540],
+        [1216, 0],
+    ],
+    [
+        [880, 1037], [880, 1161, 0], [714, 1278, 0], [554, 1278], [357, 1277], [357, 765],
+        [532, 765], [696, 765, 0], [880, 903, 0],
+    ],
+]
+
+[glyphs."i"]
+draw = [
+    [
+        [144, 1392], [144, 1433, 0], [206, 1497, 0], [251, 1497], [297, 1497, 0], [358, 1433, 0],
+        [358, 1392], [358, 1348, 0], [297, 1283, 0], [251, 1283], [206, 1283, 0], [144, 1348, 0],
+    ],
+    [
+        [166, 1024], [330, 1024], [330, 0], [166, 0],
+    ],
+]
+
+[glyphs."j"]
+draw = [
+    [
+        [144, 1392], [144, 1433, 0], [206, 1497, 0], [251, 1497], [297, 1497, 0], [358, 1433, 0],
+        [358, 1392], [358, 1348, 0], [297, 1283, 0], [251, 1283], [206, 1283, 0], [144, 1348, 0],
+    ],
+    [
+        [-198, -296], [-130, -340, 0], [-60, -340], [166, -340, 0], [166, 30], [166, 1024],
+        [330, 1024], [330, 30], [330, -482, 0], [-56, -482], [-135, -482, 0], [-198, -455],
+    ],
+]
+
+[glyphs."("]
+draw = [
+    [
+        [449, 1434], [598, 1434], [284, 1050, 0], [284, 554], [284, 58, 0], [598, -326],
+        [449, -326], [140, 58, 0], [140, 554], [140, 1050, 0],
+    ],
+]
+
+[glyphs.")"]
+draw = [
+    [
+        [482, 554], [482, 58, 0], [173, -326], [24, -326], [338, 58, 0], [338, 554],
+        [338, 1050, 0], [24, 1434], [173, 1434], [482, 1050, 0],
+    ],
+]
+
+[glyphs."/"]
+draw = [
+    [
+        [657, 1434], [813, 1434], [126, -238], [-28, -238],
+    ],
+]
+
+[glyphs."?"]
+draw = [
+    [
+        [337, 397], [312, 470, 0], [312, 540], [312, 630, 0], [357, 700], [424, 800, 0],
+        [538, 900], [657, 1015, 0], [657, 1120], [652, 1322, 0], [420, 1322], [258, 1322, 0],
+        [131, 1192], [131, 1364], [255, 1458, 0], [440, 1458], [615, 1458, 0], [818, 1290, 0],
+        [818, 1130], [818, 985, 0], [721, 900], [624, 800, 0], [527, 700], [462, 630, 0],
+        [462, 530], [462, 470, 0], [494, 397],
+    ],
+    [
+        [313, 90], [313, 141, 0], [374, 203, 0], [425, 203], [476, 203, 0], [538, 141, 0],
+        [538, 90], [538, 39, 0], [476, -22, 0], [425, -22], [374, -22, 0], [313, 39, 0],
+    ],
+]
+
+[glyphs."\\"]
+draw = [
+    [
+        [-26, 1434], [130, 1434], [798, -240], [644, -240],
+    ],
+]
+
+[glyphs."_"]
+draw = [
+    [
+        [0, -178], [850, -178], [850, -297], [0, -297],
+    ],
+]
+
+[glyphs."`"]
+draw = [
+    [
+        [82, 1546], [258, 1546], [471, 1218], [333, 1218],
+    ],
+]
+
+
+# --- Built from other glyphs -----------------------------------------------
+# These must come after the glyphs they use.
+
+[glyphs."Q"]
+copy = "O"
+add = [
+    [
+        [864, 108], [1151, 108], [1571, -193], [1268, -193],
+    ],
+]
+
+[glyphs.":"]
+parts = [[".", 0, 0], [".", 0, 843]]
+
+[glyphs.";"]
+parts = [[",", 0, 0], [".", 2, 843]]
+
+
+# --- Sources ---------------------------------------------------------------
+# Pinned by URL and hash. tools/fetch.py refuses anything else.
+
+[sources."Selawik"]
+file = "Selawik-Latin-Regular.woff2"
+url = "https://registry.npmjs.org/@fontsource/selawik/-/selawik-6.0.0.tgz"
+member = "package/files/selawik-latin-400-normal.woff2"
+sha256 = "960eac747212def1b2a5c60a0d9f87a9ded6d73ba5245e72ed6761e037f0c1ad"
+copyright = "Copyright 2015, Microsoft Corporation (www.microsoft.com), with Reserved Font Name Selawik.  All Rights Reserved.  Selawik is a trademark of Microsoft Corporation in the United States and/or other countries."
+
+[sources."Actor"]
+file = "Actor-Regular.ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/actor/Actor-Regular.ttf"
+sha256 = "a7cf62975a5ecaa8a3be2e2913ffb4a335831315478b93bec722ad982308ea38"
+copyright = "Copyright (c) 2011, Thomas Junold <hallo@buerofueraufmerksamkeit.de>, with Reserved Font Name \"Actor\"."
+
+[sources."Asap Sharp"]
+file = "AsapSharp[wdth,wght].ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/asapsharp/AsapSharp%5Bwdth%2Cwght%5D.ttf"
+sha256 = "0c5f2706889214e8102fc97890e34d5f3a02f5203c198c7711987efcf6124e23"
+copyright = "Copyright 2026 The Asap Sharp Project Authors (https://github.com/Omnibus-Type/Asap_Sharp)"
+
+[sources."Figtree"]
+file = "Figtree[wght].ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/figtree/Figtree%5Bwght%5D.ttf"
+sha256 = "26ad3db9b31ff7dde67a91ff515d022d2f495cd506590699cf264f0bfe6fb714"
+copyright = "Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)"
+
+[sources."Gantari"]
+file = "Gantari[wght].ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/gantari/Gantari%5Bwght%5D.ttf"
+sha256 = "16b83edd620efd401c7855ebb96694718c29f55f4198913dfad4791591796e71"
+copyright = "Copyright 2022 The Gantari Project Authors (https://github.com/Lafontype/Gantari)"
+
+[sources."Gothic A1"]
+file = "GothicA1-Regular.ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/gothica1/GothicA1-Regular.ttf"
+sha256 = "211151bea98098c579610ab1114bb1bfe909057207db561f357b896d076c21ac"
+copyright = "(C) Copyright HanYang I&C Co.,Ltd. All rights reserved."
+
+[sources."Hind Mysuru"]
+file = "HindMysuru-Regular.ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/hindmysuru/HindMysuru-Regular.ttf"
+sha256 = "a38a33806d9f008fbdf204d2f684e80b23cecfc42ee0c2aed81c7b3a8333e7f2"
+copyright = "Copyright (c) 2015 Indian Type Foundry (info@indiantypefoundry.com)"
+
+[sources."Libre Franklin"]
+file = "LibreFranklin[wght].ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/librefranklin/LibreFranklin%5Bwght%5D.ttf"
+sha256 = "2329f394b10ed1c71107df20fddc11e2bb1b68c1ecbb385f975b36fd64a971f8"
+copyright = "Copyright 2020 The Libre Franklin Project Authors (https://github.com/googlefonts/Libre-Franklin)"
+
+[sources."Mooli"]
+file = "Mooli-Regular.ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/mooli/Mooli-Regular.ttf"
+sha256 = "1ab6e242c359f16f2a30741c21634c9f4a4183426730928f9545a2aeeb14078a"
+copyright = "Copyright 2012 The Mooli Project Authors (https://github.com/googlefonts/mooliFont)"
+
+[sources."Mulish"]
+file = "Mulish[wght].ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/mulish/Mulish%5Bwght%5D.ttf"
+sha256 = "00f1105796291a2fdda117a0fc7f25d8e68f8010cdbb34a411f60b3bd57717ac"
+copyright = "Copyright 2016 The Mulish Project Authors (https://github.com/googlefonts/mulish)"
+
+[sources."Nata Sans"]
+file = "NataSans[wght].ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/natasans/NataSans%5Bwght%5D.ttf"
+sha256 = "f8867b7b2d02c3513398412d06f6bc264f414a90753943297fc44d53cfb60559"
+copyright = "Copyright 2025 The Nata Sans Project Authors (https://github.com/dnlzqn/nata-sans)"
+
+[sources."Noto Sans Display"]
+file = "NotoSansDisplay[wdth,wght].ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/notosansdisplay/NotoSansDisplay%5Bwdth%2Cwght%5D.ttf"
+sha256 = "deaa68141fa5ad21bd17d7c11fa79183ceda19b32e40ff5c33874d42f3636dde"
+copyright = "Copyright 2015 Google Inc. All Rights Reserved."
+
+[sources."Noto Sans Hebrew"]
+file = "NotoSansHebrew[wdth,wght].ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/notosanshebrew/NotoSansHebrew%5Bwdth%2Cwght%5D.ttf"
+sha256 = "7ef36a2c3593758cdb622e1bdef4f84523e92fbc3ccc667438dd80ff54c2de88"
+copyright = "Copyright 2024 The Noto Project Authors (https://github.com/notofonts/hebrew)"
+
+[sources."Red Hat Mono"]
+file = "RedHatMono[wght].ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/redhatmono/RedHatMono%5Bwght%5D.ttf"
+sha256 = "253377ac29ccce89cb1b5fb297c69812ffe993b0c436322b3656323ff30fd14f"
+copyright = "Copyright 2024 The Red Hat Project Authors (https://github.com/RedHatOfficial/RedHatFont)"
+
+[sources."Reddit Mono"]
+file = "RedditMono[wght].ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/redditmono/RedditMono%5Bwght%5D.ttf"
+sha256 = "5b092e066eb178a4450a5cb53469015468ec33e19716a4cbf9257eaf1e5a10c2"
+copyright = "Copyright (c) 2020-2023, Reddit, Inc. (https://github.com/reddit/redditsans)"
+
+[sources."Strichpunkt Sans"]
+file = "StrichpunktSans[wdth,wght].ttf"
+url = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/strichpunktsans/StrichpunktSans%5Bwdth%2Cwght%5D.ttf"
+sha256 = "fe0d16855fd52eb54300f69ebcbfd0bd0323faf0abd8e112d7e42cee2d2804ea"
+copyright = "Copyright 2026 The Strichpunkt Sans Project Authors (https://github.com/strichpunkt-design/Strichpunkt_Sans)"
