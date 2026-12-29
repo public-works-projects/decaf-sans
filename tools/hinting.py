@@ -6,6 +6,8 @@ curved edges at the top and bottom of its strokes, then:
       descender on the pixel row given by [hinting] in recipe.toml
     - keeps every horizontal stroke at least one pixel thick
     - gives dots a whole number of rows
+    - in the bold, gives every horizontal stroke a whole number of rows too.
+      Without that, strokes about one and a half pixels thick have a blurry edge
     - rounds the remaining strokes, such as the bar of "e", to whole pixels
     - rounds the inner corner where a stroke ends in a vertical cut, so that the
       end doesn't spill into the next row.
@@ -24,6 +26,7 @@ from fontTools.ttLib.tables.ttProgram import Program
 ZONES = ("base", "x", "cap", "asc", "desc")
 DOT, SMALL_DOT = 5, 6                    # control values after the zones: periods, and dots on i and j
 FIRST_SIZE = 9                          # nudges cover 9 to 24 pixels
+LAST_ROWS = 29                          # above this, strokes in the bold keep their own thickness
 PLAIN_MARKS = "\u0304\u0307\u0308"     # macron and dots; the others are too small to reshape
 TOP, BOTTOM = 1, -1                     # is the edge the top or the bottom of its stroke?
 
@@ -105,7 +108,7 @@ def zone_of(y, side, heights, lowercase=True):
             return name
 
 
-def program(glyph, heights, lowercase=True, nudges=(), sizes=SIZES):
+def program(glyph, heights, lowercase=True, nudges=(), sizes=SIZES, rows=()):
     thin, thick = sizes["stroke"]
     small_dot, large_dot = sizes["dots"]
     above = accents(glyph, heights["cap"])
@@ -140,6 +143,11 @@ def program(glyph, heights, lowercase=True, nudges=(), sizes=SIZES):
             if small_dot <= abs(es[i][0] - es[j][0]) <= large_dot:
                 small = min(es[i][0], es[j][0]) > heights["x"] + 100
                 code.extend(["PUSH[ ]", f"{es[j][4][0]} {SMALL_DOT if small else DOT}", "MIRP[11000]"])
+            elif rows:                          # the first class that is thin enough
+                thickness = abs(es[i][0] - es[j][0])
+                value = next(v for v, most in rows if thickness <= most)
+                code.extend(["PUSH[ ]", str(es[j][4][0]), "MPPEM[ ]", "PUSH[ ]", str(LAST_ROWS), "LTEQ[ ]", "IF[ ]",
+                             "PUSH[ ]", str(value), "MIRP[11000]", "ELSE[ ]", "MDRP[11000]", "EIF[ ]"])
             else:
                 code.extend(["PUSH[ ]", str(es[j][4][0]), "MDRP[11000]"])
             align(j)
@@ -190,23 +198,31 @@ def hint(font, settings):
     glyf, cmap = font["glyf"], font.getBestCmap()
     skipped = {cmap[ord(c)] for c in settings["skip"]}
     skipped |= {n for u, n in cmap.items() if unicodedata.combining(chr(u)) and chr(u) not in PLAIN_MARKS}
+    classes = settings.get("strokes", [])   # control values for these follow the two for dots
     names, longest = {n: chr(u) for u, n in cmap.items()}, 0
     for name in font.getGlyphOrder():
         g = glyf[name]
         if g.numberOfContours > 0:
             g.program = Program()
             char = unicodedata.normalize("NFD", names.get(name, " "))[0]
+            rows = [(SMALL_DOT + 1 + i, c["up_to"]) for i, c in enumerate(classes)
+                    if names.get(name, " ") in c.get("only", names.get(name, " "))]
             g.program.fromAssembly([] if name in skipped else program(
-                g, heights, char.islower() or char in ":;", settings["nudge"].get(char, ()), sizes))
+                g, heights, char.islower() or char in ":;", settings["nudge"].get(char, ()), sizes, rows))
             longest = max(longest, len(g.program.getBytecode()))
 
     cvt = font["cvt "] = newTable("cvt ")
-    cvt.values = array("h", [heights[z] for z in ZONES] + sizes["dot_heights"])
+    cvt.values = array("h", [heights[z] for z in ZONES] + sizes["dot_heights"]
+                       + [round(1.5 * font["head"].unitsPerEm / c["rows_from"][0]) for c in classes])
     code = ["PUSH[ ]", "0", "SDS[ ]"]    # nudges are whole pixels
     code += ["PUSHW[ ]", "511", "SCANCTRL[ ]", "PUSHB[ ]", "4", "SCANTYPE[ ]"]
     pixels = settings["pixels"]
     for i in range(1, len(cvt.values)):      # by default, round to the nearest pixel
         code += ["PUSH[ ]", f"{i} {i}", "RCVT[ ]", "ROUND[00]", "WCVTP[ ]"]
+    for i, c in enumerate(classes, SMALL_DOT + 1):
+        code += ["PUSH[ ]", f"{i} 64", "WCVTP[ ]"]
+        for rows, size in enumerate(c["rows_from"], 2):
+            code += ["MPPEM[ ]", "PUSH[ ]", str(size), "GTEQ[ ]", "IF[ ]", "PUSH[ ]", f"{i} {rows * 64}", "WCVTP[ ]", "EIF[ ]"]
     for size, rows in pixels.items():
         code += ["MPPEM[ ]", "PUSH[ ]", size, "EQ[ ]", "IF[ ]"]
         for i, row in enumerate(rows, 1):

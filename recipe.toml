@@ -3,7 +3,7 @@
 
 [font]
 family = "Decaf Sans"
-version = "0.23"
+version = "0.24"
 copyright = "Copyright 2026 Public Works Projects and contributors"
 description = "A user-interface sans assembled from open-licensed fonts, with advance widths compatible with Selawik. Not affiliated with or endorsed by the authors of those fonts or by Microsoft."
 url = "https://github.com/public-works-projects/decaf-sans"

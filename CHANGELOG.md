@@ -2,6 +2,10 @@
 
 Versions before 0.12 were not published.
 
+## 0.24
+- Bold: sharper at 9 to 29px. Horizontal strokes are now a whole number of pixels thick, as in Segoe UI Bold: one row up to 12px, two from 13px.
+- New automatic test for faint rows next to those strokes.
+
 ## 0.23
 - **Decaf Sans Bold**, with the widths of Selawik Bold, its own kerning and small-size hinting.
 - Regular: new `p` `q` `6` `9`, with rounder counters.

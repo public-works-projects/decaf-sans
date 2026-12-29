@@ -3,7 +3,8 @@
 
 Widths: only rounded to whole pixels, never widened by the autohinter.
 Heights: letters fill exactly the pixel rows listed in the recipe.
-Bars: straight horizontal strokes are drawn at full strength, not smeared over two rows."""
+Bars: straight horizontal strokes are drawn at full strength, not smeared over two rows.
+In the bold, those strokes also have no faint rows next to them."""
 import pathlib, sys, tomllib
 import numpy as np
 from fontTools.ttLib import TTFont
@@ -52,6 +53,16 @@ for style, recipe in STYLES.items():
         for char, expected in BARS.items():
             if full_rows(font, char) < expected:
                 wrong.append(f"bars of {char} at {size}px in {style}: {full_rows(font, char)} at full strength, expected {expected}")
+    if style == "Bold":
+        for size in range(9, 30):
+            font = ImageFont.truetype(str(path), size, layout_engine=ImageFont.Layout.BASIC)
+            for char in "-=_ETFHL":
+                im = Image.new("L", (100, 100))
+                ImageDraw.Draw(im).text((30, 60), char, font=font, fill=255, anchor="ls")
+                pixels = np.asarray(im).astype(int)
+                column = pixels[:, 30 + round(font.getlength(char) * .62)]
+                if ((column > 0) & (column < 250)).any():
+                    wrong.append(f"faint rows in {char} at {size}px in {style}: {column[column > 0].tolist()}")
 if wrong:
     sys.exit("\n".join(wrong))
 print(f"ok: widths, heights and bars are right at 10-16px (FreeType {features.version('freetype2')})")
